@@ -2,7 +2,7 @@
 
 This repository holds the data, data dictionary and figure script for the Data in Brief article:
 
-> M. Mulukutla, D. Khatamsaz, T. Hastings, *et al.*, **Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys from a Bayesian design campaign**, *Data in Brief* (in preparation).
+> M. Mulukutla, B. Vela, *et al.*, **Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys from a Bayesian design campaign**, *Data in Brief* (in preparation).
 
 The data accompany the BRAVE alloy design study:
 
