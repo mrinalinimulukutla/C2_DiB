@@ -1,0 +1,60 @@
+column,description,unit,category,notes
+Year,Campaign year (2 for all records in this file),-,identifier,
+Iteration,"Design batch: BAA (hot forged), BBA, BBB, BBC (cold rolled and recrystallized)",-,identifier,"BBA = iteration 0, BBB = iteration 1, BBC = iteration 2"
+Alloy Name,Alloy identifier (batch + index),-,identifier,BBA17-BBA19: compositions deviated from the suggested ones because of weighing errors
+IGSN,International Generic Sample Number of the alloy,-,identifier,Registered with DataCite
+Al,Target (nominal) Al content,at.%,nominal,
+Co,Target (nominal) Co content,at.%,nominal,
+Cr,Target (nominal) Cr content,at.%,nominal,
+Cu,Target (nominal) Cu content,at.%,nominal,
+Fe,Target (nominal) Fe content,at.%,nominal,
+Mn,Target (nominal) Mn content,at.%,nominal,
+Ni,Target (nominal) Ni content,at.%,nominal,
+V,Target (nominal) V content,at.%,nominal,
+VarvYS pred(MPa) at 298K,Yield strength predicted by the Varvenne-Luque-Curtin model at 298 K,MPa,calculated,
+SFE_calc,"Stacking fault energy predicted with a machine-learning model trained on DFT data (Khan et al., Acta Mater. 224 (2022) 117472)",mJ/m^2 (to be confirmed),calculated,
+VEC Avg,Average valence electron concentration (atomic-fraction-weighted),-,calculated,
+EDS Measured Atomic % Al,"Measured Al content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+EDS Measured Atomic % Co,"Measured Co content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+EDS Measured Atomic % Cr,"Measured Cr content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+EDS Measured Atomic % Cu,"Measured Cu content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+EDS Measured Atomic % Fe,"Measured Fe content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+EDS Measured Atomic % Mn,"Measured Mn content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+EDS Measured Atomic % Ni,"Measured Ni content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+EDS Measured Atomic % V,"Measured V content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
+"Hardness, HV","Vickers hardness, 1 kgf, 10 s dwell, mean of 10 indents",HV1,measured,
+"SD, HV",Standard deviation of Vickers hardness,HV1,measured,
+Yield Strength (MPa),"0.2% offset yield strength, mean of tensile tests (up to 3, at least 2 per alloy)",MPa,measured,
+"SD, YS",Standard deviation of yield strength,MPa,measured,Blank for 8 records with a yield strength
+UTS_True (Mpa),Ultimate tensile strength,MPa,measured,
+"SD, UTS",Standard deviation of ultimate tensile strength,MPa,measured,
+UTS/YS,Ratio of ultimate tensile strength to yield strength,-,measured,Agrees with UTS_True/YS of the tabulated means to within 0.006
+"SD, UTS/YS",Standard deviation of UTS/YS,-,measured,
+Elong_T (%),Strain at ultimate tensile strength,%,measured,
+"SD, Elong%",Standard deviation of Elong_T,%,measured,
+Hardness (GPa) SRJT,"Nanoindentation hardness at 2000 nm depth from strain-rate jump tests, pile-up corrected",GPa,measured,
+"SD, Hardness",Standard deviation of nanoindentation hardness,GPa,measured,
+Modulus (GPa) SRJT,Modulus from the same indents (Oliver-Pharr analysis),GPa,measured,
+"SD, Modulus",Standard deviation of modulus,GPa,measured,
+"SRS,SRJT",Indentation strain-rate sensitivity from strain-rate jump tests,-,measured,
+"SD, SRS,SRJT",Standard deviation of strain-rate sensitivity,-,measured,
+Avg Hdyn (GPa) HSR,Dynamic hardness from high-strain-rate impact indentation (effective dP/dt/P = 2e3 1/s),GPa,measured,
+"SD, Avg Hdyn",Standard deviation of dynamic hardness,GPa,measured,
+Avg Hqs (GPa) HSR,Quasi-static hardness on the same instrument (dP/dt/P = 0.2 1/s),GPa,measured,
+"SD, Avg Hqs",Standard deviation of quasi-static hardness,GPa,measured,
+Avg HDYN/HQS,Dynamic-to-quasi-static hardness ratio (ratio of the two means),-,measured,
+"Std, Hdyn/Hqs",Uncertainty of the hardness ratio,-,measured,Equals first-order propagation of the two SDs for 45 of 53 records
+Depth of Penetration (mm) FE_Sim,"Simulated depth of penetration of a rigid 10 mm sphere at 500 m/s (Abaqus/Explicit, VUMAT)",mm,model-derived,BAA values have no corresponding M
+Rate Sensitivity Exponent (M),Cowper-Symonds exponent M fitted to quasi-static tensile and SHPB curves with D = 1e6 1/s,-,model-derived,"Blank for BAA and for BBA02, BBC13 (no SHPB data)"
+Processing,Processing route: Forged (BAA) or Cold Rolled (BBA-BBC),-,processing,
+Cold Work (%Reduction),Cold-rolling thickness reduction,%,processing,Blank for BAA
+Recrystallization Temp(℃),Recrystallization temperature,degC,processing,BAA was not recrystallized; meaning of the BAA values to be confirmed
+Holding time (h),Recrystallization holding time,h,processing,
+XRD Phase,Phase label from XRD: FCC or FCC+σ,-,measured,Blank = not recorded (brittle alloys that could not be cold rolled and were not analysed); not evidence of a non-FCC phase
+Tension Test Designation,Not used for Campaign 2,-,unused,Empty for all records
+Grain Size(µm),Mean grain size from EBSD,µm,measured,
+"SD, Grain Size(µm)",Standard deviation of grain size,µm,measured,
+Cold Roll Success,Processing flag as recorded (1 or 0; blank for BAA),-,processing flag,
+Recrystallization Success,Processing flag as recorded (1 or 0; blank for BAA),-,processing flag,Header ends in a trailing space in the original file
+Both,Sum of the two processing flags,-,processing flag,
+Notes,"Free-text remarks (remade ingots, failure mode, missing SHPB data)",-,text,
