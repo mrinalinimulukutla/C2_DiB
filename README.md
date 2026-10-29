@@ -1,6 +1,8 @@
 # HTMDEC Campaign 2 dataset: Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys
 
-This repository holds the data, data dictionary and figure script for the Data in Brief article:
+This repository is the working home for the Data in Brief manuscript, data, data dictionary and figure scripts. A finalized release is planned for archival in Zenodo, alongside a linked HTMDEC Data Catalog collection for the underlying measurement files.
+
+The article is in preparation:
 
 > M. Mulukutla, B. Vela, *et al.*, **Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys from a Bayesian design campaign**, *Data in Brief* (in preparation).
 
@@ -49,7 +51,9 @@ figures/
   figure_source_values.csv        every value plotted in Figs. 1–4
 ```
 
-Raw measurement files (tensile, SHPB, XRD, EBSD, EDS) are deposited in the HTMDEC data portal: <!-- add portal DOI -->.
+Data publication is planned through both Zenodo and the [HTMDEC Data Catalog](https://data.htmdec.org/). The Zenodo release DOI and direct Campaign 2 collection link will be added once available. The presence and access status of raw measurement files (tensile, SHPB, XRD, EBSD, EDS) in HTMDEC still need to be verified; the catalog homepage is not a dataset-specific access link.
+
+The HTMDEC catalog provides a REST API at `https://data.htmdec.org/api/v1` for programmatic data and metadata management. Authenticated changes require an account with write access to the target collection and an appropriate API key. Credentials must be supplied outside the tracked repository.
 
 ## Reading the data
 
