@@ -5,7 +5,7 @@ title: "Dataset of composition, phase, processing, and quasi-static and dynamic 
 version: 1.0.0
 date-released: 2026-10-27   # update on release
 license: CC-BY-4.0
-repository-code: "https://github.com/mrinalinimulukutla/C2_DiB"
+repository-code: "https://github.com/<user>/<repository>"   # replace with the repository URL
 # doi: 10.5281/zenodo.XXXXXXX   # add the Zenodo DOI after the first release
 keywords:
   - high-entropy alloys

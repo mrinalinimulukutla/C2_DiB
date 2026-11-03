@@ -121,7 +121,7 @@ def fig1():
     ax.text(77.5, 51.0, "described in this article", ha="center", va="center", fontsize=6.8, color=INK2)
     link(50, 63, 21, 57); link(50, 63, 77.5, 57)
 
-    route = {"BAA": ["homog. 1150 °C", "hot forged ~65%"],
+    route = {"BAA": ["hot forged ~65%", "RX 925 °C, 0.5 h"],
              "BBA": ["cold rolled ~60%", "RX 950 °C, 0.5 h"],
              "BBB": ["cold rolled ~60%", "RX 950 °C, 0.5 h"],
              "BBC": ["cold rolled ~60%", "RX 950 °C, 0.5 h"]}
@@ -213,7 +213,18 @@ def fig2():
             for (c, _, kind), xx in zip(cols, xs):
                 v = r[c]
                 rect = dict(xy=(xx + 0.07, yy + 0.09), width=0.86, height=0.82)
-                if kind == "flag":
+                if kind == "flag" and pd.isna(v) and r["Iteration"] == "BAA":
+                    # BAA: hot forged, so no cold-roll step; RX (925 degC, 0.5 h) is recorded in the
+                    # RX temperature/holding-time columns but the success flag was not filled in.
+                    if c == "Cold Roll Success":
+                        ax.add_patch(Rectangle(**rect, fc="white", ec=VAL_C, lw=0.6))
+                        ax.text(xx + 0.5, yy + 0.52, "HF", ha="center", va="center", fontsize=4.6,
+                                color=INK2, weight="bold")
+                    elif pd.notna(pd.to_numeric(r[RX_COL], errors="coerce")):
+                        ax.add_patch(Rectangle(**rect, fc="white", ec=FCC_C, lw=0.8, hatch="//////"))
+                    else:
+                        ax.add_patch(Rectangle(**rect, fc=BLANK, ec=BLANK))
+                elif kind == "flag":
                     if pd.isna(v): ax.add_patch(Rectangle(**rect, fc=BLANK, ec=BLANK))
                     elif v == 1: ax.add_patch(Rectangle(**rect, fc=FCC_C, ec=FCC_C))
                     else: ax.add_patch(Rectangle(**rect, fc="white", ec=SIG_C, lw=1.1))
@@ -247,12 +258,14 @@ def fig2():
     handles = [Patch(fc=FCC_C, ec=FCC_C, label="Flag 1 / phase FCC"),
                Patch(fc="white", ec=SIG_C, lw=1.1, label="Flag 0"),
                Patch(fc=SIG_C, ec=SIG_C, label="Phase FCC+σ"),
+               Patch(fc="white", ec=FCC_C, lw=0.8, hatch="//////", label="RX done, no flag (BAA)"),
                Patch(fc=VAL_C, ec=VAL_C, label="Value recorded"),
                Patch(fc=BLANK, ec=BLANK, label="Blank (not recorded)")]
-    leg = fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=7.4,
-                     bbox_to_anchor=(0.5, 0.045), handlelength=1.2, columnspacing=1.0)
-    fig.text(0.5, 0.028, "Note column: F failed cold rolling · σ secondary phase (sigma) · "
-             "R ingot remade (chemistry) · K no SHPB (Kolsky bar) data · ‡ off-target (weighing error)",
+    leg = fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7.4,
+                     bbox_to_anchor=(0.5, 0.058), handlelength=1.2, columnspacing=1.0)
+    fig.text(0.5, 0.05, "Note column: F failed cold rolling · σ secondary phase (sigma) · "
+             "R ingot remade (chemistry) · K no SHPB (Kolsky bar) data · ‡ off-target (weighing error)\n"
+             "HF hot forged (BAA; no cold-rolling step) · RX recrystallized: BAA 925 °C, BBA–BBC 950 °C, 0.5 h",
              ha="center", va="top", fontsize=7, color=INK2)
     save(fig, "Fig2_record_coverage")
 

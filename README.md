@@ -1,10 +1,8 @@
 # HTMDEC Campaign 2 dataset: Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys
 
-This repository is the working home for the Data in Brief manuscript, data, data dictionary and figure scripts. A finalized release is planned for archival in Zenodo, alongside a linked HTMDEC Data Catalog collection for the underlying measurement files.
+This repository holds the data, data dictionary and figure script for the Data in Brief article:
 
-The article is in preparation:
-
-> M. Mulukutla, B. Vela, *et al.*, **Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys from a Bayesian design campaign**, *Data in Brief* (in preparation).
+> M. Mulukutla, D. Khatamsaz, T. Hastings, *et al.*, **Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys from a Bayesian design campaign**, *Data in Brief* (in preparation).
 
 The data accompany the BRAVE alloy design study:
 
@@ -19,7 +17,7 @@ The data accompany the BRAVE alloy design study:
 
 | Batch | Records | Route | Selection |
 |---|---|---|---|
-| BAA | 16 | homogenized, hot forged (~65%) | same nominal compositions as BBA01–BBA16 |
+| BAA | 16 | homogenized, hot forged (~65%), recrystallized 925 °C, 0.5 h | same nominal compositions as BBA01–BBA16 |
 | BBA | 19 | homogenized, cold rolled (~60%), recrystallized 950 °C | diversity sampling (BBA01–16); BBA17–19 off-target because of weighing errors |
 | BBB | 16 | as BBA | risk-aware Bayesian optimization (TCHEA6 screen) |
 | BBC | 16 | as BBA | risk-aware Bayesian optimization (TCHEA7 re-screen) |
@@ -46,23 +44,22 @@ data/
   original/HTMDEC_Y2_db.xlsx      the original project workbook (147 rows), unchanged
 scripts/
   make_dib_figures.py             regenerates Figs. 1–4 of the article
+  make_fig5_file_structure.py     draws Fig. 5 (file organization schematic)
 figures/
-  Fig1–Fig4 (.pdf vector, .png 600 dpi), tiff_600dpi/ (.tif 600 dpi)
+  Fig1–Fig5 (.pdf vector, .png 600 dpi), tiff_600dpi/ (.tif 600 dpi)
   figure_source_values.csv        every value plotted in Figs. 1–4
 ```
 
-Data publication is planned through both Zenodo and the [HTMDEC Data Catalog](https://data.htmdec.org/). The Zenodo release DOI and direct Campaign 2 collection link will be added once available. The presence and access status of raw measurement files (tensile, SHPB, XRD, EBSD, EDS) in HTMDEC still need to be verified; the catalog homepage is not a dataset-specific access link.
-
-The HTMDEC catalog provides a REST API at `https://data.htmdec.org/api/v1` for programmatic data and metadata management. Authenticated changes require an account with write access to the target collection and an appropriate API key. Credentials must be supplied outside the tracked repository.
+Raw measurement files (tensile, SHPB, XRD, EBSD, EDS) are deposited in the HTMDEC data portal: <!-- add portal DOI -->.
 
 ## Reading the data
 
 - **Missing values are blank, never zero.** An empty cell means no value was recorded.
 - **An empty XRD phase label is not a non-FCC result.** The seven unlabelled alloys were brittle, could not be cold rolled and were not analysed further.
-- **Processing flags** (`Cold Roll Success`, `Recrystallization Success`, `Both`) are given exactly as recorded; they are blank for BAA.
+- **Processing flags** (`Cold Roll Success`, `Recrystallization Success`, `Both`) are given exactly as recorded. They are blank for BAA because no BAA alloy failed hot forging or recrystallization; treat BAA as processed successfully.
 - **Headers are kept exactly as in the original workbook.** Six EDS headers end in a non-breaking space, and `Recrystallization Success ` ends in a space; strip whitespace when loading. Some EDS cells are stored as text; convert them with `pd.to_numeric(..., errors="coerce")`.
 - **Data splits:** keep each BAA record and its BBA counterpart in the same split when testing generalization to unseen compositions.
-- **Sample naming:** sample and measurement identifiers follow the convention in Section 2.7 of the BRAVE paper and Sections 4.3–4.4 of its Supplementary Information.
+- **Sample naming:** each sample has a three-letter, two-digit identifier: campaign (B = second campaign), processing route (A = hot forged, B = cold rolled), iteration (A, B, C = 0, 1, 2) and alloy number 01–99. BAA01 is the hot-forged counterpart of BBA01. Measurement files are named `<SampleID>_<Synthesis>_<Technique>[_<Subsample>]`, following Section 2.7 of the BRAVE paper and Sections 4.3–4.4 of its Supplementary Information (Fig. 5).
 
 ```python
 import pandas as pd
@@ -75,6 +72,7 @@ df.columns = [c.replace("\xa0", " ").strip() for c in df.columns]
 ```bash
 pip install -r requirements.txt
 python scripts/make_dib_figures.py        # reads data/original/HTMDEC_Y2_db.xlsx, writes figures/
+python scripts/make_fig5_file_structure.py figures
 ```
 
 ## Licence and citation
