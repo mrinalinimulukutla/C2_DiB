@@ -43,11 +43,12 @@ data/
   data_dictionary.csv             definition, unit and category of every column
   original/HTMDEC_Y2_db.xlsx      the original project workbook (147 rows), unchanged
 scripts/
-  make_dib_figures.py             regenerates Figs. 1–4 of the article
-  make_fig5_file_structure.py     draws Fig. 5 (file organization schematic)
+  make_fig1_file_structure.py     draws Fig. 1 (file organization schematic)
+  make_dib_figures.py             regenerates Figs. 2 and 4–6
+  make_fig3_alloy_atlas.py        regenerates Fig. 3 (alloy atlas)
 figures/
-  Fig1–Fig5 (.pdf vector, .png 600 dpi), tiff_600dpi/ (.tif 600 dpi)
-  figure_source_values.csv        every value plotted in Figs. 1–4
+  Fig1–Fig6 (.pdf vector); scripts also export 600 dpi PNG and TIFF files
+  figure_source_values.csv        workbook values used in Figs. 2–6
 ```
 
 Raw measurement files (tensile, SHPB, XRD, EBSD, EDS) are deposited in the HTMDEC data portal: <!-- add portal DOI -->.
@@ -59,7 +60,7 @@ Raw measurement files (tensile, SHPB, XRD, EBSD, EDS) are deposited in the HTMDE
 - **Processing flags** (`Cold Roll Success`, `Recrystallization Success`, `Both`) are given exactly as recorded. They are blank for BAA because no BAA alloy failed hot forging or recrystallization; treat BAA as processed successfully.
 - **Headers are kept exactly as in the original workbook.** Six EDS headers end in a non-breaking space, and `Recrystallization Success ` ends in a space; strip whitespace when loading. Some EDS cells are stored as text; convert them with `pd.to_numeric(..., errors="coerce")`.
 - **Data splits:** keep each BAA record and its BBA counterpart in the same split when testing generalization to unseen compositions.
-- **Sample naming:** each sample has a three-letter, two-digit identifier: campaign (B = second campaign), processing route (A = hot forged, B = cold rolled), iteration (A, B, C = 0, 1, 2) and alloy number 01–99. BAA01 is the hot-forged counterpart of BBA01. Measurement files are named `<SampleID>_<Synthesis>_<Technique>[_<Subsample>]`, following Section 2.7 of the BRAVE paper and Sections 4.3–4.4 of its Supplementary Information (Fig. 5).
+- **Sample naming:** each sample has a three-letter, two-digit identifier: campaign (B = second campaign), processing route (A = hot forged, B = cold rolled), iteration (A, B, C = 0, 1, 2) and alloy number 01–99. BAA01 is the hot-forged counterpart of BBA01. Measurement files are named `<SampleID>_<Synthesis>_<Technique>[_<Subsample>]`, following Section 2.7 of the BRAVE paper and Sections 4.3–4.4 of its Supplementary Information (Fig. 1).
 
 ```python
 import pandas as pd
@@ -72,7 +73,8 @@ df.columns = [c.replace("\xa0", " ").strip() for c in df.columns]
 ```bash
 pip install -r requirements.txt
 python scripts/make_dib_figures.py        # reads data/original/HTMDEC_Y2_db.xlsx, writes figures/
-python scripts/make_fig5_file_structure.py figures
+python scripts/make_fig1_file_structure.py figures
+python scripts/make_fig3_alloy_atlas.py
 ```
 
 ## Licence and citation

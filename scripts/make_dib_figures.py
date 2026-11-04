@@ -1,4 +1,4 @@
-"""Data in Brief figures 1-4 (v8), drawn only from the Year-2 rows of HTMDEC_Y2_db.xlsx.
+"""Data in Brief figures 2 and 4--6, drawn from the Year-2 rows of HTMDEC_Y2_db.xlsx.
 
 Usage (from the repository root):
     python scripts/make_dib_figures.py [path/to/HTMDEC_Y2_db.xlsx] [out_dir]
@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 from matplotlib.patches import FancyBboxPatch, Patch, Rectangle
 from matplotlib.lines import Line2D
+from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
 import numpy as np
 import pandas as pd
 
@@ -81,11 +82,13 @@ def note_code(s):
 df["note_code"] = df["Notes"].map(note_code)
 
 
-def save(fig, name):
-    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", facecolor="white")
-    fig.savefig(OUT / f"{name}.png", bbox_inches="tight", facecolor="white", dpi=600)
+def save(fig, name, pad_inches=0.1):
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", pad_inches=pad_inches, facecolor="white")
+    fig.savefig(OUT / f"{name}.png", bbox_inches="tight", pad_inches=pad_inches,
+                facecolor="white", dpi=600)
     (OUT / "tiff_600dpi").mkdir(exist_ok=True)
-    fig.savefig(OUT / "tiff_600dpi" / f"{name}.tif", bbox_inches="tight", facecolor="white", dpi=600,
+    fig.savefig(OUT / "tiff_600dpi" / f"{name}.tif", bbox_inches="tight", pad_inches=pad_inches,
+                facecolor="white", dpi=600,
                 pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
 
@@ -95,9 +98,9 @@ def phase_counts(sub):
     return (ph == "FCC").sum(), ph.astype(str).str.contains("σ").sum(), ph.isna().sum()
 
 
-# ======================= Fig. 1  scope =======================
-def fig1():
-    fig, ax = plt.subplots(figsize=(6.4, 4.7))
+# ======================= Fig. 2  scope =======================
+def fig2():
+    fig, ax = plt.subplots(figsize=(6.4, 5.15))
     ax.set_xlim(0, 100); ax.set_ylim(0, 72); ax.axis("off")
 
     def card(x, y, w, h, edge, lw=0.9, face="white"):
@@ -108,8 +111,15 @@ def fig1():
         ym = (y0 + y1) / 2
         ax.plot([x0, x0, x1, x1], [y0, ym, ym, y1], color=MUTED, lw=0.8)
 
-    card(27, 63, 46, 8, INK2)
-    ax.text(50, 68.6, "Project workbook HTMDEC_Y2_db.xlsx", ha="center", va="center", weight="bold")
+    card(20, 63, 60, 8, INK2)
+    workbook_title = HPacker(children=[
+        TextArea("Project workbook ", textprops={"fontfamily": "DejaVu Sans", "fontsize": 8.5,
+                                                  "fontweight": "bold"}),
+        TextArea("HTMDEC_Y2_db.xlsx", textprops={"fontfamily": "DejaVu Sans Mono", "fontsize": 8.5,
+                                                  "fontweight": "bold"}),
+    ], align="center", pad=0, sep=0)
+    ax.add_artist(AnnotationBbox(workbook_title, (50, 68.6), frameon=False,
+                                 box_alignment=(0.5, 0.5)))
     ax.text(50, 65.0, f"{len(raw)} alloy records × {raw.shape[1]} columns", ha="center", va="center",
             fontsize=7.5, color=INK2)
     card(3, 49, 36, 8, RULE)
@@ -169,14 +179,25 @@ def fig1():
             ha="center", va="top", fontsize=6.8)
     ax.text((xa + xb) / 2, yb - 4.8, "BBA17–BBA19: off-target (weighing errors), kept as additional data",
             ha="center", va="top", fontsize=6.2, color=INK2)
-    handles = [Patch(fc=FCC_C, label="FCC"), Patch(fc=SIG_C, label="FCC+σ"),
-               Patch(fc=BLANK, label="not recorded (brittle, not analysed)")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=3, frameon=False,
-              fontsize=6.8, handlelength=1.2, columnspacing=1.2)
-    save(fig, "Fig1_dataset_scope")
+    phase_handles = [Patch(fc=FCC_C, label="FCC"), Patch(fc=SIG_C, label="FCC+σ"),
+                     Patch(fc=BLANK, label="not recorded (brittle, not analysed)")]
+    ax.legend(handles=phase_handles, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=3,
+              frameon=False, fontsize=6.8, handlelength=1.2, columnspacing=1.2)
+
+    batch_handles = [
+        Patch(fc=BATCH_COL["BAA"], alpha=0.75, label="BAA — forged counterpart series"),
+        Patch(fc=BATCH_COL["BBA"], alpha=0.75, label="BBA — iteration 0 (diversity)"),
+        Patch(fc=BATCH_COL["BBB"], alpha=0.75, label="BBB — iteration 1 (BRAVE BO)"),
+        Patch(fc=BATCH_COL["BBC"], alpha=0.75, label="BBC — iteration 2 (BRAVE BO, TCHEA7)"),
+    ]
+    fig.legend(handles=batch_handles, title="Batch-prefix key", loc="lower center",
+               bbox_to_anchor=(0.5, -0.035), ncol=2, frameon=True, fancybox=False,
+               edgecolor=RULE, fontsize=6.8, title_fontsize=7.2,
+               handlelength=1.2, columnspacing=1.8)
+    save(fig, "Fig2_dataset_scope")
 
 
-# ======================= Fig. 2  record coverage =======================
+# ======================= Fig. 4  record coverage =======================
 GROUPS = [
     ("Process", [("Cold Roll Success", "Cold roll", "flag"), ("Recrystallization Success", "Recryst.", "flag")]),
     ("Phase", [("XRD Phase", "XRD", "phase"), ("note_code", "Note", "note")]),
@@ -191,7 +212,7 @@ GROUPS = [
 ]
 
 
-def fig2():
+def fig4():
     cols, xs, gx, x = [], [], [], 0.0
     for g, items in GROUPS:
         start = x
@@ -267,10 +288,10 @@ def fig2():
              "R ingot remade (chemistry) · K no SHPB (Kolsky bar) data · ‡ off-target (weighing error)\n"
              "HF hot forged (BAA; no cold-rolling step) · RX recrystallized: BAA 925 °C, BBA–BBC 950 °C, 0.5 h",
              ha="center", va="top", fontsize=7, color=INK2)
-    save(fig, "Fig2_record_coverage")
+    save(fig, "Fig4_record_coverage")
 
 
-# ======================= Fig. 3  property values =======================
+# ======================= Fig. 5  property values =======================
 def offsets(vals, width=0.30):
     order = np.argsort(vals)
     off = np.zeros(len(vals)); k = len(vals)
@@ -280,15 +301,34 @@ def offsets(vals, width=0.30):
     return off
 
 
-def fig3():
-    fig, axes = plt.subplots(4, 3, figsize=(6.6, 9.2), gridspec_kw=dict(hspace=0.62, wspace=0.42))
+def fig5():
+    fig, axes = plt.subplots(4, 3, figsize=(6.6, 9.35), gridspec_kw=dict(hspace=0.62, wspace=0.42))
     for ax, (col, sd, title, unit) in zip(axes.flat, PROPS):
         v_all = num(col)
+        plotted = {}
+        for i, b in enumerate(BATCHES):
+            m = (df["Iteration"] == b) & v_all.notna()
+            v = v_all[m].values
+            names = df.loc[m, "Alloy Name"].values
+            x = i + offsets(v)
+            plotted[b] = {name: (xx, value) for name, xx, value in zip(names, x, v)}
+
+        # BAA01–16 and BBA01–16 share nominal compositions. Connect a pair
+        # only where both records contain the plotted value; BBA17–19 have no
+        # forged counterpart and therefore remain unconnected.
+        for number in range(1, 17):
+            baa_name, bba_name = f"BAA{number:02d}", f"BBA{number:02d}"
+            if baa_name in plotted["BAA"] and bba_name in plotted["BBA"]:
+                x0, y0 = plotted["BAA"][baa_name]
+                x1, y1 = plotted["BBA"][bba_name]
+                ax.plot([x0, x1], [y0, y1], color="#aaa9a5", lw=0.55,
+                        alpha=0.52, zorder=1)
+
         for i, b in enumerate(BATCHES):
             m = (df["Iteration"] == b) & v_all.notna()
             v = v_all[m].values
             ph = df.loc[m, "XRD Phase"].values
-            x = i + offsets(v)
+            x = np.array([plotted[b][name][0] for name in df.loc[m, "Alloy Name"].values])
             if sd is not None:
                 e = num(sd)[m].values
                 ok = ~np.isnan(e)
@@ -315,15 +355,16 @@ def fig3():
     handles = [Line2D([], [], marker="o", ls="", mfc=MUTED, mec="white", ms=6, label="XRD FCC"),
                Line2D([], [], marker="o", ls="", mfc="white", mec=MUTED, mew=1.0, ms=6, label="XRD FCC+σ"),
                Line2D([], [], color=INK, lw=1.1, label="batch median"),
-               Line2D([], [], color=MUTED, lw=0.8, alpha=0.6, label="± 1 SD (where recorded)")]
+               Line2D([], [], color=MUTED, lw=0.8, alpha=0.6, label="± 1 SD (where recorded)"),
+               Line2D([], [], color="#aaa9a5", lw=0.7, label="matched BAA/BBA pair")]
     handles += [Patch(fc=BATCH_COL[b], label=b) for b in BATCHES]
-    fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=7.4,
-               bbox_to_anchor=(0.5, 0.955), columnspacing=1.2, handletextpad=0.5)
-    save(fig, "Fig3_values_by_batch")
+    fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, fontsize=6.7,
+               bbox_to_anchor=(0.5, 0.965), columnspacing=1.0, handletextpad=0.45)
+    save(fig, "Fig5_values_by_batch")
 
 
-# ======================= Fig. 4  EDS deviation =======================
-def fig4():
+# ======================= Fig. 6  EDS deviation =======================
+def fig6():
     fig, axes = plt.subplots(2, 4, figsize=(6.6, 4.9), sharey=True, gridspec_kw=dict(hspace=0.62, wspace=0.16))
     dev = {e: (df[f"EDS_{e}"] - df[e]) for e in ELEM}
     ylim = np.ceil(max(np.nanmax(np.abs(d.values)) for d in dev.values()) + 0.5)
@@ -354,7 +395,7 @@ def fig4():
     handles = [Patch(fc=BATCH_COL[b], label=b) for b in BATCHES] + [Patch(fc=BLANK, label="±1 at.% band")]
     fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, fontsize=8,
                bbox_to_anchor=(0.5, 1.02))
-    save(fig, "Fig4_EDS_deviation")
+    save(fig, "Fig6_EDS_deviation")
 
 
 def source_tables():
@@ -365,5 +406,5 @@ def source_tables():
 
 
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4(); source_tables()
+    fig2(); fig4(); fig5(); fig6(); source_tables()
     print("written to", OUT)

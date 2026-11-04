@@ -38,9 +38,9 @@
 \title{Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al--V--Cr--Mn--Fe--Co--Ni--Cu high-entropy alloys from a Bayesian alloy design campaign}
 
 
-%% Author list and affiliations to be confirmed for this article (see the note under CRediT). Brent Vela: TAMU and ARL?
+%% Author list and remaining affiliations to be confirmed for this article (see the note under CRediT).
 \author[a]{Mrinalini Mulukutla\corref{cor1}}
-\author[a]{Brent Vela}
+\author[a,f]{Brent Vela}
 \author[a]{Danial Khatamsaz}
 \author[a]{Trevor Hastings}
 \author[a]{Wenle Xu}
@@ -71,6 +71,7 @@
 \address[c]{DEVCOM Army Research Laboratory South at Texas A\&M University, College Station, TX 77843-3003, USA}
 \address[d]{Hopkins Extreme Materials Institute, Johns Hopkins University, Baltimore, MD 21218, USA}
 \address[e]{Bush Combat Development Complex, Texas A\&M University System, 3479 TAMU, College Station, TX 77843-3479, USA}
+\address[f]{DEVCOM Army Research Laboratory, Aberdeen Proving Ground, MD 21005, USA}
 \cortext[cor1]{Corresponding author. Email: \href{mailto:mrinalini.mulukutla@tamu.edu}{mrinalini.mulukutla@tamu.edu}}
 
 \begin{abstract}
@@ -102,7 +103,7 @@ Data source location & Texas A\&M University, College Station, TX, USA (synthesi
 Data accessibility & Repository name: HTMDEC data portal \confirm{JHU portal name or our own repo} \newline
 Data identification number: \confirm{DOI minted by the HTMDEC data team or our own} \newline
 Direct URL to data: \confirm{https://doi.org/\ldots} \newline
-Instructions for accessing these data: openly accessible without login under \confirm{licence, e.g.\ CC BY 4.0}. The figure script and plotted values are in the BRAVE GitHub repository, \url{https://github.com/mrinalinimulukutla/BRAVE}. Related software (optimization and analysis code): BRAVE code release, \url{https://doi.org/10.5281/zenodo.21253553} \confirm{latest release once revision is finalysed}. \\
+Instructions for accessing these data: openly accessible without login under \confirm{licence, e.g.\ CC BY 4.0}. The figure scripts and plotted values are in the C2\_DiB GitHub repository, \url{https://github.com/mrinalinimulukutla/C2_DiB}. Related software (optimization and analysis code): BRAVE code release, \url{https://doi.org/10.5281/zenodo.21253553} \confirm{latest release once revision is finalysed}. \\
 \midrule
 Related research article & M. Mulukutla, D. Khatamsaz, T. Hastings, W. Xu, D. Salas, J. Kundu, V.C. Shunmugasamy, D. Lewis, J. Hempel, C. Strosser, A.E. Salinas, B. Vela, N. Flores, S. Hossein Zadeh, A. Rachidi, D. Elbert, B. Butler, J. Paramore, D. Lagoudas, J.W. Wilkerson, G.M. Pharr, D. Allaire, V. Attari, I. Karaman, A. Srivastava, R. Arr\'{o}yave, A BRAVE Alloy Design Campaign (Bayesian Risk-aware Alloy discoVery and Exploration), SSRN preprint, \url{https://doi.org/10.2139/ssrn.7242879}. \\
 \bottomrule
@@ -135,7 +136,7 @@ The deposited package \confirm{DOI} contains the following files.
   \item \texttt{HTMDEC\_Campaign2\_records.xlsx} and \texttt{.csv}: the 67 Year-2 rows of the project workbook, with all 59 columns and every value unchanged. Each row is one alloy record.
   \item \texttt{HTMDEC\_Y2\_db.xlsx}: the original project workbook (147 rows), preserved unchanged for provenance.
   \item \texttt{README.txt} and \texttt{data\_dictionary.csv}: file descriptions and the column definitions of \autoref{tab:columns}.
-  \item \texttt{make\_dib\_figures\_v8.py} and \texttt{figure\_source\_values\_v8.csv}: the script that regenerates Figs.~\ref{fig:scope}--\ref{fig:eds} and every value plotted, in the BRAVE GitHub repository (Section~\ref{sec:repro}).
+  \item \path{make_fig1_file_structure.py}, \path{make_dib_figures.py}, \path{make_fig3_alloy_atlas.py}, and \path{figure_source_values.csv}: the scripts that regenerate Figs.~\ref{fig:files}--\ref{fig:eds} and the source values plotted, in the C2\_DiB GitHub repository (Section~\ref{sec:repro}).
   \item Raw measurement files, deposited in the HTMDEC data portal under the same DOI and organized and named as described below (\autoref{fig:files}) \confirm{list the file types deposited}.
 \end{itemize}
 
@@ -143,7 +144,7 @@ The deposited package \confirm{DOI} contains the following files.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/Fig5_file_structure.pdf}
+  \includegraphics[width=\textwidth]{figures/Fig1_file_structure.pdf}
   \caption{Organization and naming of the raw data files. (a) Method-centric folder hierarchy: iteration code, fabrication method, production batch, sample code and method folders, each holding the measurement files and a JSON metadata file. (b) Anatomy of a measurement-file name; the example values are illustrative. The convention follows Section~2.7 of~\cite{brave} and Sections~4.3--4.4 of its Supplementary Information.}
   \label{fig:files}
 \end{figure}
@@ -154,19 +155,26 @@ The deposited package \confirm{DOI} contains the following files.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/Fig1_dataset_scope.pdf}
-  \caption{Scope of the dataset. The project workbook holds 147 records: 80 Year-1 records published with~\cite{hastings2025} (grey) and the 67 Year-2 records described here. Each Year-2 card gives the batch size, the selection method, the processing route (RX, recrystallization), the XRD phase outcome (bar and counts; ``none'', no label recorded) and the number of records with tensile, high-strain-rate indentation (HSR), $M$ and penetration-depth (DoP) values. The double arrow links BAA01--BAA16 and BBA01--BBA16, which share nominal compositions; the bracket marks the 48 designed alloys analysed in~\cite{brave}.}
+  \includegraphics[width=\textwidth]{figures/Fig2_dataset_scope.pdf}
+  \caption{Scope of the dataset. The project workbook holds 147 records: 80 Year-1 records published with~\cite{hastings2025} (grey) and the 67 Year-2 records described here. The batch prefixes denote the forged counterpart series (BAA), iteration 0 selected by diversity sampling (BBA), iteration 1 selected by BRAVE Bayesian optimization (BBB), and iteration 2 selected after TCHEA7 re-screening (BBC). Each Year-2 card gives the batch size, the selection method, the processing route (RX, recrystallization), the XRD phase outcome (bar and counts; ``none'', no label recorded) and the number of records with tensile, high-strain-rate indentation (HSR), $M$ and penetration-depth (DoP) values. The double arrow links BAA01--BAA16 and BBA01--BBA16, which share nominal compositions; the bracket marks the 48 designed alloys analysed in~\cite{brave}.}
   \label{fig:scope}
 \end{figure}
 
-\paragraph{Coverage} Every quantity was measured for every alloy unless there is an issue with manufacturing or brittleness in samples caused by secondary phases. An empty cell means that no value was recorded; it never means zero, and an empty phase label does not mean a non-FCC phase. \autoref{fig:coverage} maps, for each record, the two processing flags as recorded, the XRD phase label, and whether each of seven property fields has a value. \autoref{tab:counts} gives the counts by batch, and \autoref{tab:columns} defines every column. Four sigma-bearing alloys (BBB13, BBC03, BBC08 and BBC14) were tested mechanically and have values for all five design objectives; in the related article their properties were excluded from surrogate-model training as these alloys violate the design criteria of being fully FCC and are marked as infeasible for the classifer to learn the design space \cite{brave}. 
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{figures/Fig3_alloy_atlas.pdf}
+  \caption{Campaign 2 alloy atlas. Each card reports the nominal composition and the five BRAVE objectives for one alloy: yield strength (YS), the ratio of ultimate tensile strength to yield strength (UTS/YS), strain at ultimate tensile strength ($\varepsilon_{\mathrm{UTS}}$), the dynamic-to-quasi-static hardness ratio ($H_{\mathrm{dyn}}/H_{\mathrm{qs}}$), and simulated depth of penetration (DoP). Cards are arranged by campaign role and selection sequence; touching edges emphasize the progression from the forged counterpart series (BAA), through the diversity-sampled initial batch (BBA), to the two BRAVE Bayesian-optimization batches (BBB and BBC). An em dash denotes no recorded value.}
+  \label{fig:alloy-atlas}
+\end{figure}
+
+\paragraph{Coverage} Every quantity was measured for every alloy unless there was an issue with manufacturing or brittleness caused by secondary phases. An empty cell means that no value was recorded; it never means zero, and an empty phase label does not mean a non-FCC phase. \autoref{fig:coverage} maps, for each record, the two processing flags as recorded, the XRD phase label, and whether each of seven property fields has a value. \autoref{tab:counts} gives the counts by batch, and \autoref{tab:columns} defines every column. Four sigma-bearing alloys (BBB13, BBC03, BBC08 and BBC14) were tested mechanically and have values for all five design objectives; in the related article their properties were excluded from surrogate-model training because these alloys violate the fully FCC design criterion and were marked infeasible so the classifier could learn the design space~\cite{brave}.
 
 The processing flags are given exactly as recorded. Of the 15 records with a Cold Roll Success flag of 0, the Notes record failed cold rolling for seven (BBB16, BBC05--BBC07, BBC09, BBC10 and BBC16), sigma phase for six (BBB05, BBB06, BBB09, BBB11, BBC03 and BBC08) and a remade ingot for one (BBA04); BBB10 has no note. A flag of 0 and a recorded property value are not necessarily contradictory, because they can refer processable specimens, or remakes for which characterization was possible: BBC03 and BBC08 (both flags 0) and BBB13 (recrystallization flag 0) have tensile and indentation values. Any useful specimen has been characterized as data is very valuable and helps understand the exploratory space better provided all the specimen history is recorded accurately. The naming convention that links each measurement to its specimen and parent alloy is given under File organization and naming above (\autoref{fig:files}). BBB10 and BBB16 carry FCC labels but no property values, and BBA09 has no tensile values; the related article attributes this to mechanical anomalies (brittle fracture or processing-induced defects)~\cite{brave}.
 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.7\textwidth,height=0.84\textheight,keepaspectratio]{figures/Fig2_record_coverage.pdf}
+  \includegraphics[width=0.7\textwidth,height=0.84\textheight,keepaspectratio]{figures/Fig4_record_coverage.pdf}
   \caption{Record-level coverage of the 67 alloy records (rows), grouped by batch. Columns, from left: the processing flags Cold Roll Success and Recrystallization Success as recorded (dark, 1; purple outline, 0); the BAA flags are blank in the workbook because no BAA alloy failed hot forging or recrystallization, so both steps are shown as successful, with the deformation cell marked HF (hot forged); the XRD phase label (dark, FCC; purple, FCC+$\sigma$; light grey, not recorded); a code summarizing the Notes column (key below the figure); and whether a value is recorded (grey) or blank (light grey) for EDS composition, grain size, Vickers hardness (HV), the four tensile fields, nanoindentation hardness ($H$), modulus ($E$) and strain-rate sensitivity (SRS), \Hratio, and the model-derived $M$ and simulated depth of penetration (DoP). $\ddagger$ marks BBA17--BBA19. Each row is an alloy record, not a test specimen.}
   \label{fig:coverage}
 \end{figure}
@@ -240,8 +248,8 @@ Notes & Free-text remarks (remade samples, failure mode, missing SHPB data) & --
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{figures/Fig3_values_by_batch.pdf}
-  \caption{Alloy-level values of twelve fields by batch. Each point is one record as given in the workbook; filled markers, XRD label FCC; open markers, FCC+$\sigma$. Thin vertical lines show $\pm$1 standard deviation where one is recorded, black bars the batch median, and the numbers below each panel the number of records with a value. Horizontal offsets only separate points. $M$ and DoP are model-derived (Section~\ref{sec:derived}); the BAA DoP values have no corresponding $M$ value in the workbook \confirm{confirm with Alex - email sent}.}
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/Fig5_values_by_batch.pdf}
+  \caption{Alloy-level values of twelve fields by batch. Each point is one record as given in the workbook; filled markers, XRD label FCC; open markers, FCC+$\sigma$. Light-grey lines connect BAA01--BAA16 to the BBA record with the same nominal composition where both records contain the plotted value; the lines compare records from the two complete processing routes and do not represent repeated measurements of one specimen. BBA17--BBA19 have no BAA counterpart and remain unconnected. Thin vertical lines show $\pm$1 standard deviation where one is recorded, black bars the batch median, and the numbers below each panel the number of records with a value. Horizontal offsets only separate points. $M$ and DoP are model-derived (Section~\ref{sec:derived}); the BAA DoP values have no corresponding $M$ value in the workbook \confirm{confirm with Alex---email sent}.}
   \label{fig:values}
 \end{figure}
 
@@ -249,7 +257,7 @@ Notes & Free-text remarks (remade samples, failure mode, missing SHPB data) & --
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/Fig4_EDS_deviation.pdf}
+  \includegraphics[width=\textwidth]{figures/Fig6_EDS_deviation.pdf}
   \caption{Difference between the EDS-measured and target composition (at.\%) for each element, plotted against the target composition. The shaded band marks $\pm$1~at.\%. Each panel gives the number of records with an EDS value for that element (including targets of 0~at.\%) and the percentage within the band; records deviating by more than 1.5~at.\% are labelled. Points are offset horizontally by batch.}
   \label{fig:eds}
 \end{figure}
@@ -309,7 +317,7 @@ to one quasi-static tensile and one SHPB true stress--strain curve of each alloy
 The workbook was checked without changing any value. Every Year-2 row has a distinct alloy name and IGSN, and the nominal compositions of every row sum to 100~at.\%. The nominal compositions of BAA01--BAA16 match those of BBA01--BBA16 exactly. Coverage was counted from non-empty cells only (\autoref{fig:coverage}, \autoref{tab:counts}), and the EDS values were compared with the targets element by element (\autoref{fig:eds}). Six EDS column headers end in a non-breaking space and some EDS cells in the workbook are stored as text; these were read as numbers for the figures but are left unchanged in the deposited file. The relations between ratios, means and standard deviations were checked as described in Section~\ref{sec:defs}. The Notes record that BBA01, BBA04, BBA09 and BBA16 were remade because of chemistry issues; the remade BBA04 and BBA09 did not give usable tension specimens, so these two records have no tensile values.
 
 \subsection{Reproducibility files}\label{sec:repro}
-The script \texttt{make\_dib\_figures\_v8.py} regenerates Figs.~\ref{fig:scope}--\ref{fig:eds} directly from the workbook (Fig.~\ref{fig:files} is a schematic drawn separately), and \texttt{figure\_source\_values.csv} lists every value plotted; the figures are also supplied as vector PDF and 600~dpi TIFF files. The script and values are available in the BRAVE GitHub repository, \url{https://github.com/mrinalinimulukutla/BRAVE} \confirm{add the latest GitHub repository link and release tag}.
+The scripts \texttt{make\_fig1\_file\_structure.py}, \texttt{make\_dib\_figures.py}, and \texttt{make\_fig3\_alloy\_atlas.py} regenerate Figs.~\ref{fig:files}--\ref{fig:eds}; \texttt{figure\_source\_values.csv} lists every workbook value plotted. The figures are also supplied as vector PDF and 600~dpi TIFF files. The scripts and values are available in the C2\_DiB GitHub repository, \url{https://github.com/mrinalinimulukutla/C2_DiB} \confirm{add the release tag once the revision is finalised}.
 
 %% ====================================================================
 \section*{Limitations}
@@ -321,7 +329,7 @@ The workbook holds alloy-level means and standard deviations; the raw measuremen
 The authors have read and follow the ethical requirements for publication in Data in Brief and confirm that the current work does not involve human subjects, animal experiments, or any data collected from social media platforms.
 
 \section*{CRediT Author Statement}
-\confirm{Confirm the author list and affiliations for this article. Brent Vela is listed with Texas A\&M only; add an ARL affiliation only if he confirms it.}
+\confirm{Confirm the author list and remaining affiliations for this article.}
 
 
 \textbf{Mrinalini Mulukutla:} Investigation, Formal analysis, Data curation, Visualization, Project administration, Writing -- original draft.

@@ -1,4 +1,4 @@
-"""Fig. 5 (Data in Brief): method-centric organization and naming of the raw data files."""
+"""Fig. 1 (Data in Brief): method-centric organization and naming of the raw data files."""
 import sys
 from pathlib import Path
 import matplotlib
@@ -112,5 +112,5 @@ ax.text(50, 1.0, "*illustrative. Convention from Section 2.7 of the related arti
         ha="center", va="bottom", fontsize=6.3, color=INK2)
 
 for ext, kw in [("pdf", {}), ("png", {"dpi": 600}), ("tif", {"dpi": 600, "pil_kwargs": {"compression": "tiff_lzw"}})]:
-    fig.savefig(OUT / f"Fig5_file_structure.{ext}", bbox_inches="tight", facecolor="white", **kw)
+    fig.savefig(OUT / f"Fig1_file_structure.{ext}", bbox_inches="tight", facecolor="white", **kw)
 print("ok")
