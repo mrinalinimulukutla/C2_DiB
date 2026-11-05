@@ -135,7 +135,7 @@ def fig2():
              "BBA": ["cold rolled ~60%", "RX 950 °C, 0.5 h"],
              "BBB": ["cold rolled ~60%", "RX 950 °C, 0.5 h"],
              "BBC": ["cold rolled ~60%", "RX 950 °C, 0.5 h"]}
-    sel = {"BAA": "comp. = BBA01–16", "BBA": "diversity sampling",
+    sel = {"BAA": "IT0 seed-set\ncounterparts", "BBA": "IT0 seed set\n(diversity sampled)",
            "BBB": "BO, TCHEA6 screen", "BBC": "BO, TCHEA7 screen"}
     w, gap, x0, y0, h = 23, 1.5, 1.5, 14, 30
     for i, b in enumerate(BATCHES):
@@ -145,7 +145,8 @@ def fig2():
         ax.add_patch(Rectangle((x, y0 + h - 5.2), w, 5.2, fc=BATCH_COL[b], ec="none", alpha=0.14))
         ax.text(x + w / 2, y0 + h - 2.6, f"{b} · {len(sub)}", ha="center", va="center",
                 weight="bold", fontsize=8.6)
-        ax.text(x + w / 2, y0 + h - 7.6, sel[b], ha="center", va="center", fontsize=6.6, color=INK)
+        ax.text(x + w / 2, y0 + h - 7.6, sel[b], ha="center", va="center", fontsize=6.4,
+                color=INK, linespacing=1.05)
         ax.text(x + w / 2, y0 + h - 12.6, "\n".join(route[b]), ha="center", va="center",
                 fontsize=6.6, color=INK2, linespacing=1.15)
         # phase outcome bar
@@ -185,8 +186,10 @@ def fig2():
               frameon=False, fontsize=6.8, handlelength=1.2, columnspacing=1.2)
 
     batch_handles = [
-        Patch(fc=BATCH_COL["BAA"], alpha=0.75, label="BAA — forged counterpart series"),
-        Patch(fc=BATCH_COL["BBA"], alpha=0.75, label="BBA — iteration 0 (diversity)"),
+        Patch(fc=BATCH_COL["BAA"], alpha=0.75,
+              label="BAA — IT0 seed-set counterparts (hot forged)"),
+        Patch(fc=BATCH_COL["BBA"], alpha=0.75,
+              label="BBA — IT0 seed set (diversity sampled; cold rolled)"),
         Patch(fc=BATCH_COL["BBB"], alpha=0.75, label="BBB — iteration 1 (BRAVE BO)"),
         Patch(fc=BATCH_COL["BBC"], alpha=0.75, label="BBC — iteration 2 (BRAVE BO, TCHEA7)"),
     ]
@@ -220,7 +223,8 @@ def fig4():
             cols.append(c); xs.append(x); x += 1
         gx.append((g, start, x - 1)); x += 0.45
     panels = [["BAA", "BBA"], ["BBB", "BBC"]]
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 9.4), gridspec_kw=dict(wspace=0.36))
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 9.4), gridspec_kw=dict(wspace=0.32))
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.96, bottom=0.15, wspace=0.24)
     for ax, grp in zip(axes, panels):
         y, rows = 0, []
         bands = []
@@ -276,18 +280,31 @@ def fig4():
                     weight="bold", clip_on=False)
             # per-batch completeness: number of property cells filled
 
-    handles = [Patch(fc=FCC_C, ec=FCC_C, label="Flag 1 / phase FCC"),
-               Patch(fc="white", ec=SIG_C, lw=1.1, label="Flag 0"),
-               Patch(fc=SIG_C, ec=SIG_C, label="Phase FCC+σ"),
-               Patch(fc="white", ec=FCC_C, lw=0.8, hatch="//////", label="RX done, no flag (BAA)"),
+    handles = [Patch(fc=FCC_C, ec=FCC_C, label="Processing successful (1)"),
+               Patch(fc="white", ec=SIG_C, lw=1.1,
+                     label="Unsuccessful / incomplete (0)"),
+               Patch(fc=FCC_C, ec=FCC_C, label="XRD FCC"),
+               Patch(fc=SIG_C, ec=SIG_C, label="XRD FCC+σ"),
+               Line2D([], [], marker=r"$\mathsf{HF}$", ls="", color=INK2, ms=9,
+                      label="Hot forged; no cold-rolling step (BAA)"),
+               Patch(fc="white", ec=FCC_C, lw=0.8, hatch="//////",
+                     label="RX completed, no flag (BAA)"),
                Patch(fc=VAL_C, ec=VAL_C, label="Value recorded"),
                Patch(fc=BLANK, ec=BLANK, label="Blank (not recorded)")]
-    leg = fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7.4,
-                     bbox_to_anchor=(0.5, 0.058), handlelength=1.2, columnspacing=1.0)
-    fig.text(0.5, 0.05, "Note column: F failed cold rolling · σ secondary phase (sigma) · "
-             "R ingot remade (chemistry) · K no SHPB (Kolsky bar) data · ‡ off-target (weighing error)\n"
-             "HF hot forged (BAA; no cold-rolling step) · RX recrystallized: BAA 925 °C, BBA–BBC 950 °C, 0.5 h",
-             ha="center", va="top", fontsize=7, color=INK2)
+    fig.legend(handles=handles, loc="lower left", ncol=2, mode="expand", frameon=False,
+               fontsize=7.6, bbox_to_anchor=(0.055, 0.025, 0.59, 0.115),
+               handlelength=1.2, handletextpad=0.45, columnspacing=0.8)
+    note_key = ("NOTE COLUMN CODES\n"
+                "F   failed cold rolling\n"
+                "σ   secondary phase (sigma)\n"
+                "R   ingot remade (chemistry)\n"
+                "K   no SHPB (Kolsky bar) data\n"
+                "‡   off-target (weighing error)")
+    fig.text(0.70, 0.083, note_key, ha="left", va="center", fontsize=7.4,
+             color=INK2, linespacing=1.20,
+             bbox=dict(boxstyle="round,pad=0.45", fc="white", ec=RULE, lw=0.8))
+    fig.text(0.35, 0.018, "RX temperatures: BAA 925 °C; BBA–BBC 950 °C; 0.5 h",
+             ha="center", va="bottom", fontsize=6.8, color=INK2)
     save(fig, "Fig4_record_coverage")
 
 
