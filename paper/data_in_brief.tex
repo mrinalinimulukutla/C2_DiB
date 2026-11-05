@@ -1,0 +1,392 @@
+%% Data in Brief co-submission: Campaign 2 HEA dataset (companion to the BRAVE article, Acta Materialia)
+%% Items in red square brackets (\confirm{...}) need an answer from the team before submission;
+%% set \showconfirmfalse to hide any that remain while proofreading.
+
+%\documentclass[preprint,12pt,times]{elsarticle}
+\documentclass[final,3p,times]{elsarticle}
+\journal{Data in Brief}
+
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,array}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,multirow}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks,breaklinks,urlcolor=Maroon,linkcolor=Maroon,citecolor=Maroon}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, textfont=normalfont, labelsep=period,
+              format=plain, justification=raggedright, singlelinecheck=false, skip=8pt}
+\usepackage[indent=0pt]{parskip}
+
+\newcommand{\etal}{\textit{et al}.}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newif\ifshowconfirm \showconfirmtrue
+\newcommand{\confirm}[1]{\ifshowconfirm\textcolor{red}{[#1]}\fi}
+\newcommand{\Hratio}{$H_\text{dyn}/H_\text{qs}$}
+\setlist{itemsep=3pt, topsep=4pt}
+\usepackage{makecell}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al--V--Cr--Mn--Fe--Co--Ni--Cu high-entropy alloys from a Bayesian alloy design campaign}
+
+
+%% Author list and remaining affiliations to be confirmed for this article (see the note under CRediT).
+\author[a]{Mrinalini Mulukutla\corref{cor1}}
+\author[a,f]{Brent Vela}
+\author[a]{Danial Khatamsaz}
+\author[a]{Trevor Hastings}
+\author[a]{Wenle Xu}
+\author[a]{Daniel Salas}
+\author[a]{Joydeep Kundu}
+\author[a]{Vasanth C. Shunmugasamy}
+\author[a]{Daniel Lewis}
+\author[a]{Jacob Hempel}
+\author[a]{Clinton Strosser}
+\author[b]{Alexandra Salinas}
+\author[a]{Nicolas Flores}
+\author[a]{Sina Hossein Zadeh}
+\author[d]{Ali Rachidi}
+\author[d]{David Elbert}
+\author[c]{Brady Butler}
+\author[e]{James Paramore}
+\author[a]{Dimitris Lagoudas}
+\author[b]{Justin Wilkerson}
+\author[a]{George Pharr}
+\author[b]{Douglas Allaire}
+\author[a]{Vahid Attari}
+\author[a]{Ibrahim Karaman}
+\author[a]{Ankit Srivastava}
+\author[a,b]{Raymundo Arr\'{o}yave}
+
+\address[a]{Department of Materials Science and Engineering, Texas A\&M University, College Station, TX 77843, USA}
+\address[b]{Mechanical Engineering Department, Texas A\&M University, College Station, TX 77840, USA}
+\address[c]{DEVCOM Army Research Laboratory South at Texas A\&M University, College Station, TX 77843-3003, USA}
+\address[d]{Hopkins Extreme Materials Institute, Johns Hopkins University, Baltimore, MD 21218, USA}
+\address[e]{Bush Combat Development Complex, Texas A\&M University System, 3479 TAMU, College Station, TX 77843-3479, USA}
+\address[f]{DEVCOM Army Research Laboratory, Aberdeen Proving Ground, MD 21005, USA}
+\cortext[cor1]{Corresponding author. Email: \href{mailto:mrinalini.mulukutla@tamu.edu}{mrinalini.mulukutla@tamu.edu}}
+
+\begin{abstract}
+This article describes a dataset of 67 alloy records linking composition, processing history, phase constitution and mechanical properties in the Al--V--Cr--Mn--Fe--Co--Ni--Cu high-entropy alloy system. The data were generated during the second design campaign of the High-Throughput Materials Discovery for Extreme Conditions (HTMDEC) program. The dataset comprises 48 alloys selected through diversity sampling and risk-aware Bayesian optimization targeting single-phase face-centered cubic (FCC) alloys, three additional records with compositions that deviated from the suggested compositions because of weighing errors, and 16 hot-forged and recrystallized alloys sharing the nominal compositions of the initial design batch. The intended processing route for the design batches comprised arc melting, homogenization, approximately 60\% cold reduction and recrystallization at \SI{950}{\celsius}. Each record includes an International Generic Sample Number (IGSN), nominal composition, processing information and available characterization data. These encompass measured composition, X-ray diffraction phase labels, grain size, Vickers hardness, quasi-static tensile properties, nanoindentation hardness, modulus and strain-rate sensitivity, and dynamic and quasi-static hardness from high-strain-rate indentation. Phase labels identify 52 FCC and eight FCC-plus-sigma records; seven records have no phase label. Model-derived quantities, a Cowper--Symonds exponent calibrated against split Hopkinson pressure bar data and a simulated penetration depth, are distinguished from experimental measurements. Records associated with secondary-phase formation or unsuccessful processing are retained, and missing values are left blank rather than imputed. The dataset supports composition--processing--property analysis, evaluation of phase and processing outcomes, and retrospective modelling using campaign-aware data splits. It accompanies the BRAVE alloy design study by Mulukutla \etal~\cite{brave}.
+\end{abstract}
+
+\begin{keyword}
+High-entropy alloys \sep Bayesian optimization \sep Mechanical properties \sep Nanoindentation \sep Split Hopkinson pressure bar \sep Phase stability
+\end{keyword}
+
+\end{frontmatter}
+
+%% ====================================================================
+\section*{Specifications Table}
+
+{\small
+\begin{longtable}{@{}L{0.24\textwidth}L{0.71\textwidth}@{}}
+\toprule
+Subject & Engineering \& Materials science \\
+\midrule
+Specific subject area & Composition, phase, and quasi-static and dynamic mechanical property data for FCC high-entropy alloys selected by designed by diversity sampling and risk-aware Bayesian optimization. \\
+\midrule
+Type of data & Tables, Figures, Raw (measurement files deposited in the HTMDEC data portal), Processed (alloy-level means and standard deviations) and Analyzed (fitted Cowper--Symonds exponent, simulated depth of penetration). \confirm{list the raw file types once deposited} \\
+\midrule
+Data collection & Alloys were vacuum arc melted (Edmund B\"{u}hler AM 200), homogenized, and either cold rolled and recrystallized (BBA--BBC) or hot forged and recrystallized (BAA). Composition: EDS (Tescan FERA-3, Oxford detector). Phase: XRD (Bruker D8 Discover, Cu K$\alpha$; analysis in MAUD 2.94). Grain size: EBSD. Tension: MTS 810 frame, \SI{5e-4}{\per\second}. Nanoindentation: KLA iMicro. High strain-rate indentation: custom impact indenter. Dynamic compression: SHPB at a nominal \SI{1500}{\per\second}. Penetration depth: Abaqus/Explicit (version 2024). \\
+\midrule
+Data source location & Texas A\&M University, College Station, TX, USA (synthesis, processing, microscopy, XRD, tension, nanoindentation, simulation); University of California San Diego, La Jolla, CA, USA (SHPB testing). \\
+\midrule
+Data accessibility & Repository name: HTMDEC data portal \confirm{JHU portal name or our own repo} \newline
+Data identification number: \confirm{DOI minted by the HTMDEC data team or our own} \newline
+Direct URL to data: \confirm{https://doi.org/\ldots} \newline
+Instructions for accessing these data: openly accessible without login under \confirm{licence, e.g.\ CC BY 4.0}. The figure scripts and plotted values are in the C2\_DiB GitHub repository, \url{https://github.com/mrinalinimulukutla/C2_DiB}. Related software (optimization and analysis code): BRAVE code release, \url{https://doi.org/10.5281/zenodo.21253553} \confirm{latest release once revision is finalysed}. \\
+\midrule
+Related research article & M. Mulukutla, D. Khatamsaz, T. Hastings, W. Xu, D. Salas, J. Kundu, V.C. Shunmugasamy, D. Lewis, J. Hempel, C. Strosser, A.E. Salinas, B. Vela, N. Flores, S. Hossein Zadeh, A. Rachidi, D. Elbert, B. Butler, J. Paramore, D. Lagoudas, J.W. Wilkerson, G.M. Pharr, D. Allaire, V. Attari, I. Karaman, A. Srivastava, R. Arr\'{o}yave, A BRAVE Alloy Design Campaign (Bayesian Risk-aware Alloy discoVery and Exploration), SSRN preprint, \url{https://doi.org/10.2139/ssrn.7242879}. \\
+\bottomrule
+\end{longtable}
+}
+
+%% ====================================================================
+\section{Value of the Data}
+
+\begin{itemize}
+  \item The records connect nominal and measured composition, processing history and phase label with mechanical properties that span quasi-static tension, indentation at constant and jump strain rates, impact indentation and split Hopkinson pressure bar calibration. Researchers can draw clearly defined subsets from them for composition--property modeling.
+  \item Unsuccessful outcomes are kept, and phase outcomes and processing outcomes are recorded in separate fields. Eight records carry the phase label FCC+$\sigma$. Seven carry no phase label because the alloys were brittle, could not be cold rolled and were not analysed further. Because a missing label is an unknown outcome rather than evidence of a non-FCC phase, users can treat the two kinds of failure separately, for example when training or testing phase-stability classifiers or CALPHAD-based screening. In addition, the alloys were chosen by the campaign rather than at random,such models should account for this selection.
+  \item Every record carries its design batch and an IGSN. The batch labels support retrospective evaluation of optimization and active-learning methods using campaign-aware data splits. The batch labels alone do not reproduce the campaign's sequential decisions, which also depended on the candidate pool (which changed between iterations), the training data available at each iteration and the selection settings~\cite{brave}. Untested candidates were scored by the surrogate models but never synthesized, so they have no recorded outcomes.
+  \item Sixteen nominal compositions were made by both a hot-forging route (BAA) and a cold-rolling route (BBA), each followed by recrystallization ($925^\circ\text{C}$ and $950^\circ\text{C}$ respectively). This allows comparisons at fixed composition, provided the different processing histories are taken into account. When a model is tested on unseen compositions, each BAA record and its BBA counterpart should be kept in the same data split, because they share a nominal composition.
+  \item Missing values are blank, never zero, and model-derived quantities (the Cowper--Symonds exponent, the simulated penetration depth and the Varvenne--Luque--Curtin strength estimate) are kept in columns separate from measured ones.
+\end{itemize}
+
+%% ====================================================================
+\section{Background}
+
+The data were generated in the second campaign of the BIRDSHOT framework, an iterative design--make--test--learn loop for multi-principal-element alloys~\cite{brave,hastings2025,mulukutla2024}. Candidate compositions were taken from an eight-element grid at 4~at.\% resolution and screened for single-phase FCC stability with CALPHAD (CALculation of PHAse Diagrams) calculations. A risk-aware Bayesian optimizer then selected batches of 16 alloys against five objectives: yield strength, the ratio of ultimate tensile strength to yield strength, strain at ultimate tensile strength, the dynamic-to-quasi-static hardness ratio and the simulated depth of penetration~\cite{brave}. The first batch (BBA01--BBA16) was chosen by diversity sampling. BBA17--BBA19 were not selected by the design algorithm: weighing errors during synthesis gave alloys whose compositions deviated from the suggested ones, and these alloys were characterized as additional data. Batches BBB and BBC were chosen by the optimizer, which weighted the expected hypervolume improvement of each remaining candidate by a learned probability that it would form fully FCC phase. The forged batch (BAA) shares its compositions with BBA01--BBA16.
+
+Every alloy made in the campaign, including those that failed, was recorded in a single table. The related article~\cite{brave} uses part of this table to evaluate the optimization strategy; this article publishes the table itself, together with the measurement details needed to reuse it.
+
+%% ====================================================================
+\section{Data Description}
+
+The deposited package \confirm{DOI} contains the following files.
+\begin{itemize}
+  \item \texttt{HTMDEC\_Campaign2\_records.xlsx} and \texttt{.csv}: the 67 Year-2 rows of the project workbook, with all 59 columns and every value unchanged. Each row is one alloy record.
+  \item \texttt{HTMDEC\_Y2\_db.xlsx}: the original project workbook (147 rows), preserved unchanged for provenance.
+  \item \texttt{README.txt} and \texttt{data\_dictionary.csv}: file descriptions and the column definitions of \autoref{tab:columns}.
+  \item \path{make_fig1_file_structure.py}, \path{make_dib_figures.py}, \path{make_fig3_alloy_atlas.py}, and \path{figure_source_values.csv}: the scripts that regenerate Figs.~\ref{fig:files}--\ref{fig:eds} and the source values plotted, in the C2\_DiB GitHub repository (Section~\ref{sec:repro}).
+  \item Raw measurement files, deposited in the HTMDEC data portal under the same DOI and organized and named as described below (\autoref{fig:files}) \confirm{list the file types deposited}.
+\end{itemize}
+
+\paragraph{File organization and naming} The raw files follow the method-centric data architecture of the related article (Section~2.7 of~\cite{brave} and Sections~4.3--4.4 of its Supplementary Information), shown in \autoref{fig:files}. Every sample has a unique alphanumeric identifier of three letters and two digits (\autoref{fig:files}b). The first letter is the campaign (B, the second campaign of the effort); the second is the processing route (A, hot forged; B, cold rolled); the third is the iteration (A, B and C for iterations 0, 1 and 2); and the two digits (01--99) number the candidate alloys within the iteration. BAA01 is therefore the hot-forged counterpart of the cold-rolled BBA01. Files are grouped by iteration code (e.g.\ BBA), fabrication method (VAM), production batch and sample code (e.g.\ BBA01), and within each sample by method folder (for example \texttt{Design}, \texttt{Synthesis}, \texttt{SEM}, \texttt{Tensile}, \texttt{NI}). Measurement files are named \texttt{<SampleID>\_<Synthesis>\_<Technique>[\_<Subsample>][\_...]}, and the metadata of each method are stored as structured JSON files in the method folder (e.g.\ \texttt{tensile-details.json}). Each sample code maps to the IGSN given in the workbook (for example, BBA01 is TMAMAK00097), and subsamples are recorded as children of that IGSN in the DataCite metadata. 
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/Fig1_file_structure.pdf}
+  \caption{Organization and naming of the raw data files. (a) Method-centric folder hierarchy: iteration code, fabrication method, production batch, sample code and method folders, each holding the measurement files and a JSON metadata file. (b) Anatomy of a measurement-file name; the example values are illustrative. The convention follows Section~2.7 of~\cite{brave} and Sections~4.3--4.4 of its Supplementary Information.}
+  \label{fig:files}
+\end{figure}
+
+
+
+\paragraph{Scope} The rows with \texttt{Year} = 2 are the data described here: BAA (16 records), BBA (19), BBB (16) and BBC (16). \autoref{fig:scope} shows how these records relate to the rest of the workbook and to the related article. The 80 rows with \texttt{Year} = 1 (batches AAA--AAE) were published with ref.~\cite{hastings2025}; they appear only in the preserved original workbook and are not part of this data article. The related article~\cite{brave} analyses 48 alloys, 16 per iteration, which by alloy ID are BBA01--BBA16, BBB01--BBB16 and BBC01--BBC16. BBA01--BBA16 are the iteration-0 seed set selected by diversity sampling; BAA01--BAA16 use the same nominal compositions but the hot-forged rather than cold-rolled processing route, so BAA forms a counterpart processing series rather than a separate optimization iteration. BBA17--BBA19 are additional alloys whose compositions deviated from the suggested compositions because of weighing errors (Section~\ref{sec:selection}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/Fig2_dataset_scope.pdf}
+  \caption{Scope of the dataset. The project workbook holds 147 records: 80 Year-1 records published with~\cite{hastings2025} (grey) and the 67 Year-2 records described here. BBA01--BBA16 are the iteration-0 seed set selected by diversity sampling; BAA01--BAA16 are the same nominal composition set processed by hot forging rather than cold rolling. BBB is iteration 1 selected by BRAVE Bayesian optimization, and BBC is iteration 2 selected after TCHEA7 re-screening. Each Year-2 card gives the batch size, campaign role, processing route (RX, recrystallization), XRD phase outcome (bar and counts; ``none'', no label recorded), and number of records with tensile, high-strain-rate indentation (HSR), $M$, and penetration-depth (DoP) values. The double arrow links the shared BAA/BBA composition set; the bracket marks the 48 designed alloys analysed in~\cite{brave}. BBA17--BBA19 are additional off-target records rather than members of the seed set.}
+  \label{fig:scope}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{figures/Fig3_alloy_atlas.pdf}
+  \caption{Campaign 2 alloy atlas. Each card reports the nominal composition and the five BRAVE objectives for one alloy: yield strength (YS), the ratio of ultimate tensile strength to yield strength (UTS/YS), strain at ultimate tensile strength ($\varepsilon_{\mathrm{UTS}}$), the dynamic-to-quasi-static hardness ratio ($H_{\mathrm{dyn}}/H_{\mathrm{qs}}$), and simulated depth of penetration (DoP). Cards are arranged by campaign role and selection sequence; touching edges emphasize the progression from the forged counterpart series (BAA), through the diversity-sampled initial batch (BBA), to the two BRAVE Bayesian-optimization batches (BBB and BBC). An em dash denotes no recorded value.}
+  \label{fig:alloy-atlas}
+\end{figure}
+
+\paragraph{Coverage} Every quantity was measured for every alloy unless there was an issue with manufacturing or brittleness caused by secondary phases. An empty cell means that no value was recorded; it never means zero, and an empty phase label does not mean a non-FCC phase. \autoref{fig:coverage} maps, for each record, the two processing flags as recorded, the XRD phase label, and whether each of seven property fields has a value. \autoref{tab:counts} gives the counts by batch, and \autoref{tab:columns} defines every column. Four sigma-bearing alloys (BBB13, BBC03, BBC08 and BBC14) were tested mechanically and have values for all five design objectives; in the related article their properties were excluded from surrogate-model training because these alloys violate the fully FCC design criterion and were marked infeasible so the classifier could learn the design space~\cite{brave}.
+
+The processing flags are given exactly as recorded. Of the 15 records with a Cold Roll Success flag of 0, the Notes record failed cold rolling for seven (BBB16, BBC05--BBC07, BBC09, BBC10 and BBC16), sigma phase for six (BBB05, BBB06, BBB09, BBB11, BBC03 and BBC08) and a remade ingot for one (BBA04); BBB10 has no note. A flag of 0 and a recorded property value are not necessarily contradictory, because they can refer processable specimens, or remakes for which characterization was possible: BBC03 and BBC08 (both flags 0) and BBB13 (recrystallization flag 0) have tensile and indentation values. Any useful specimen has been characterized as data is very valuable and helps understand the exploratory space better provided all the specimen history is recorded accurately. The naming convention that links each measurement to its specimen and parent alloy is given under File organization and naming above (\autoref{fig:files}). BBB10 and BBB16 carry FCC labels but no property values, and BBA09 has no tensile values; the related article attributes this to mechanical anomalies (brittle fracture or processing-induced defects)~\cite{brave}.
+
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.765\textwidth]{figures/Fig4_record_coverage.pdf}
+  \vspace{4pt}
+  \includegraphics[width=0.765\textwidth]{figures/Fig4_record_coverage_worked_example.pdf}
+  \caption{Record-level processing, phase, and measurement coverage for 67 alloy records, grouped by batch. The legend and note-code key define all symbols; light-grey cells mean unrecorded, not zero. In BAA, HF denotes hot forging without cold rolling and hatched RX denotes completed recrystallization without a workbook flag. $\ddagger$ identifies the off-target records BBA17--BBA19. The expanded BBA02 row demonstrates how to read a record. Rows represent alloy records, not individual test specimens.}
+  \label{fig:coverage}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Records and alloys with a recorded value, by batch.}
+\label{tab:counts}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l r r r r r r r r r r@{}}
+\toprule
+Batch & Route & Records & FCC & \makecell{FCC\\+$\sigma$} & \makecell{No phase\\label} & Tensile & \makecell{Nano-\\indent.} & \makecell{High-rate\\indent.} & $M$ & DoP & \makecell{Grain\\size} \\
+\midrule
+BAA & Forged +RX & 16 & 16 & 0 & 0 & 16 & 16 & 16 & 0 & 16 & 16 \\
+BBA & CR + RX & 19 & 18 & 0 & 1 & 17 & 17 & 18 & 17 & 17 & 18 \\
+BBB & CR + RX & 16 & 11 & 5 & 0 & 10 & 10 & 10 & 10 & 10 & 9 \\
+BBC & CR + RX & 16 & 7 & 3 & 6 & 10 & 10 & 10 & 9 & 9 & 8 \\
+\midrule
+Total & & 67 & 52 & 8 & 7 & 53 & 53 & 54 & 36 & 52 & 51 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize CR + RX, cold rolled and recrystallized; Forged + RX, hot forged and recrystallized. The route is the intended route; see the processing flags in \autoref{fig:coverage}.
+\end{table}
+
+{\small
+\begin{longtable}{@{}L{0.31\textwidth}L{0.50\textwidth}L{0.12\textwidth}@{}}
+\caption{Column definitions of \texttt{HTMDEC\_Y2\_db.xlsx}. Column headers are given as they appear in the workbook.}\label{tab:columns}\\
+\toprule
+Column(s) & Content & Unit \\
+\midrule
+\endfirsthead
+\toprule
+Column(s) & Content & Unit \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Year, Iteration, Alloy Name & Campaign (2), design batch (BAA, BBA, BBB, BBC) and alloy identifier (batch + index) & -- \\
+IGSN & International Generic Sample Number of the alloy (TMAMAK00081--TMAMAK00144, TMAMAK00195--TMAMAK00197) & -- \\
+Al, Co, Cr, Cu, Fe, Mn, Ni, V & Target (nominal) composition & at.\% \\
+VarvYS pred(MPa) at 298K & Yield strength predicted by the Varvenne--Luque--Curtin model at 298~K (calculated) & MPa \\
+SFE\_calc & Stacking fault energy predicted with a machine-learning model (Section~\ref{sec:derived}) & \confirm{mJ\,m$^{-2}$} \\
+VEC Avg & Average valence electron concentration (calculated) & -- \\
+EDS Measured Atomic \% $\langle$element$\rangle$ (8 columns) & Measured composition, mean of 15 EDS points & at.\% \\
+Hardness, HV; SD, HV & Vickers hardness (1~kgf) and standard deviation of 10 indents & HV1 \\
+Yield Strength (MPa); SD, YS & 0.2\% offset yield strength and its standard deviation across tested specimens & MPa \\
+UTS\_True (Mpa); SD, UTS & Ultimate tensile strength; see Section~\ref{sec:defs} & MPa \\
+UTS/YS; SD, UTS/YS & Ratio of ultimate tensile strength to yield strength; see Section~\ref{sec:defs} for how the ratio and its uncertainty relate to the tabulated means & -- \\
+Elong\_T (\%); SD, Elong\% & Strain at ultimate tensile strength; see Section~\ref{sec:defs} & \% \\
+Hardness (GPa) SRJT; SD, Hardness & Nanoindentation hardness at 2000~nm depth from strain-rate jump tests & GPa \\
+Modulus (GPa) SRJT; SD, Modulus & Reduced modulus $E_r$ from the same indents (Oliver--Pharr analysis~\cite{brave}) & GPa \\
+SRS,SRJT; SD, SRS,SRJT & Indentation strain-rate sensitivity from strain-rate jump tests & -- \\
+Avg Hdyn (GPa) HSR; SD, Avg Hdyn & Dynamic hardness from impact indentation (effective $\dot{P}/P = 2\times10^{3}$~s$^{-1}$) & GPa \\
+Avg Hqs (GPa) HSR; SD, Avg Hqs & Quasi-static hardness on the same instrument ($\dot{P}/P = 0.2$~s$^{-1}$) & GPa \\
+Avg HDYN/HQS; Std, Hdyn/Hqs & Dynamic-to-quasi-static hardness ratio and its uncertainty; see Section~\ref{sec:defs} & -- \\
+Rate Sensitivity Exponent (M) & Cowper--Symonds exponent $M$, fitted with $D = 10^{6}$~s$^{-1}$ (model-derived; Section~\ref{sec:derived}) & -- \\
+Depth of Penetration (mm) FE\_Sim & Simulated depth of penetration of a 10~mm rigid sphere at 500~m\,s$^{-1}$ (model-derived; Section~\ref{sec:derived}) & mm \\
+Processing; Cold Work (\%Reduction); Recrystallization Temp(\textcelsius); Holding time (h) & Processing route and parameters. Recrystallization was at 925~\textcelsius\ for 0.5~h for BAA and at 950~\textcelsius\ for 0.5~h for BBA--BBC & \%, \textcelsius, h \\
+Cold Roll Success; Recrystallization Success; Both & Processing flags as recorded (1 or 0; blank for BAA, where no alloy failed hot forging or recrystallization); Both is the sum of the two. See the Coverage paragraph & -- \\
+XRD Phase & Phase label from XRD: FCC or FCC+$\sigma$. An empty cell means that no label was recorded, not that a non-FCC phase formed. The seven records without a label (BBA04, BBC05--BBC07, BBC09, BBC10 and BBC16) are brittle alloys that could not be cold rolled and were not analysed further & -- \\
+Grain Size(\textmu m); SD, Grain Size(\textmu m) & Mean grain size and standard deviation from EBSD & \textmu m \\
+Tension Test Designation & Not used for Campaign 2 (empty) & -- \\
+Notes & Free-text remarks (remade samples, failure mode, missing SHPB data) & -- \\
+\end{longtable}
+}
+
+\paragraph{Values} \autoref{fig:values} shows the recorded values of twelve fields by batch, with their recorded standard deviations. Every point is an alloy-level value taken directly from the workbook; nothing is imputed and no phase filter is applied, and open markers identify records labelled FCC+$\sigma$. Across all records, yield strength spans 177--719~MPa, UTS/YS 1.61--4.53, Elong\_T 13.8--55.7\%, \Hratio\ 1.06--1.25, depth of penetration 2.22--3.38~mm and mean grain size 14.7--101~\textmu m; the ultimate tensile strength spans 516--1476~MPa, Vickers hardness 107--321~HV1, nanoindentation hardness 1.75--3.43~GPa and $M$ 2.2--12.0. For the 48 designed alloys alone, the ranges match those reported in~\cite{brave} (for example, \Hratio\ 1.09--1.22 and depth of penetration 2.22--3.35~mm). Per-alloy values are not retyped here; the workbook is the authoritative, machine-readable source.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/Fig5_values_by_batch.pdf}
+  \caption{Alloy-level values of twelve fields by batch. Each point is one record as given in the workbook; filled markers, XRD label FCC; open markers, FCC+$\sigma$. Light-grey lines connect BAA01--BAA16 to the BBA record with the same nominal composition where both records contain the plotted value; the lines compare records from the two complete processing routes and do not represent repeated measurements of one specimen. BBA17--BBA19 have no BAA counterpart and remain unconnected. Thin vertical lines show $\pm$1 standard deviation where one is recorded, black bars the batch median, and the numbers below each panel the number of records with a value. Horizontal offsets only separate points. $M$ and DoP are model-derived (Section~\ref{sec:derived}); the BAA DoP values have no corresponding $M$ value in the workbook \confirm{confirm with Alex---email sent}.}
+  \label{fig:values}
+\end{figure}
+
+\paragraph{Composition} \autoref{fig:eds} shows the difference between the EDS-measured and target compositions for every record with EDS values. Of 423 element values, 98\% lie within $\pm$1~at.\% of the target. Ni is below target in 46 of the 52 records with a Ni target of 28~at.\% or more. The largest deviations belong to a single record, BBB01, at $-3.5$~at.\% Co and $+2.9$~at.\% Ni.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/Fig6_EDS_deviation.pdf}
+  \caption{Difference between the EDS-measured and target composition (at.\%) for each element, plotted against the target composition. The shaded band marks $\pm$1~at.\%. Each panel gives the number of records with an EDS value for that element (including targets of 0~at.\%) and the percentage within the band; records deviating by more than 1.5~at.\% are labelled. Points are offset horizontally by batch.}
+  \label{fig:eds}
+\end{figure}
+
+
+%% ====================================================================
+\section{Experimental Design, Materials and Methods}
+
+The methods are summarized here so that the data can be reused without the related article; details of the design algorithm are given in~\cite{brave}.
+
+\subsection{Alloy selection and identifiers}\label{sec:selection}
+Compositions lie on a 4~at.\% grid within the bounds Al $\leq$ 24, V $\leq$ 24, Cr $\leq$ 50, Mn $\leq$ 40, Fe $\leq$ 50, Co $\leq$ 50, Ni $\leq$ 60 and Cu $\leq$ 24~at.\%. They were pre-screened for an FCC phase fraction $\geq 0.99$ with Thermo-Calc~\cite{thermocalc}, using the TCHEA6 database at \SI{700}{\celsius} for BBA and BBB, which gave 26,621 candidates for diversity sampling. After sigma phase formed in several BBB alloys, the design space and consequent candidates for BBC were re-screened with the TCHEA7 database at both \SI{700}{\celsius} and \SI{950}{\celsius} (27,240 candidates)~\cite{brave}. From BBB onward, compositions rejected by CALPHAD were returned to the search space when a Gaussian-process feasibility classifier, trained on the observed phase outcomes, predicted a feasibility probability of at least 0.8; their acquisition value was weighted by this probability. At each iteration, alloys already made were marked infeasible and removed from the pool, and all remaining candidates were scored by the surrogate models. Only the selected alloys were synthesized, so the dataset contains no outcomes for the other candidates. BBA was selected by $k$-medoids diversity sampling across 37 chemical subsystems, and BBB and BBC by batch Bayesian optimization with a feasibility-weighted expected hypervolume improvement~\cite{brave}. BBA17--BBA19 were not selected by the design algorithm. Weighing errors during synthesis gave three alloys whose compositions deviated from the suggested ones; because they had been synthesized, they were characterized and kept as additional data. BAA01--BAA16 have the same target compositions as BBA01--BBA16. Each alloy record carries an IGSN registered through DataCite~\cite{igsn}. Sample naming and the IGSN hierarchy are described in Section~3 and \autoref{fig:files}.
+
+\subsection{Synthesis and processing}\label{sec:synthesis}
+For BBA--BBC, as described in~\cite{brave}, ingots of about 35~g were vacuum arc melted from elements of more than 99.9~wt.\% purity under argon in a copper crucible, and flipped and remelted ten times; ingots that lost more than 0.5\% of their mass were remade. For the cold-rolled batches (BBA, BBB and BBC) the intended route was homogenization for 24~h at \SIrange{950}{1150}{\celsius} under low-pressure argon (the temperature was chosen based on the predicted solidus) followed by furnace cooling, cold rolling to about 60\% thickness reduction, and recrystallization at \SI{950}{\celsius} for 30~min, with the samples wrapped in stainless-steel foil with a Ti getter, followed by water quenching. The forged batch (BAA) followed the route of the first campaign~\cite{hastings2025}: 30~g ingots were arc melted in the same furnace, flipped and remelted seven times, homogenized at \SI{1150}{\celsius} for 24~h under low-pressure argon and furnace cooled. The ingots were then wrapped in stainless-steel foil with titanium sponge, soaked for 30~min at \SI{1150}{\celsius}, hot forged in a single step in a press pre-heated to \SI{400}{\celsius} to about 65\% thickness reduction, and air cooled. BAA was not cold rolled; the forged material was recrystallized at \SI{925}{\celsius} for 30~min, as recorded in the workbook. The workbook records Cold Roll Success and Recrystallization Success flags for the cold-rolled batches; they were not filled in for BAA because no BAA alloy failed hot forging or recrystallization, and the Notes column records failed cold rolling for six BBC alloys.
+
+\subsection{Composition and phase}
+Composition was measured by EDS at 20~kV in a Tescan FERA-3 with an Oxford detector, at five points in each of three regions (about 50~s per point), and the reported value is the mean of the 15 points. XRD used a Bruker D8 Discover (Cu K$\alpha$, $\lambda$ = 1.5406~\AA, 1~mm collimator, Vantec 500 area detector, $2\theta$ = 30--80\textdegree), and phases were identified with MAUD, version 2.94~\cite{maud}. An alloy is labelled FCC+$\sigma$ when reflections of the tetragonal sigma phase are present. No phase label is recorded for seven alloys (BBA04, BBC05--BBC07, BBC09, BBC10 and BBC16): they were brittle, could not be cold rolled, and no further analysis was done on them. The missing label therefore does not imply a non-FCC phase. 
+
+\subsection{Specimen preparation, Microstructure and Vickers Hardness}
+Specimens for each test were sectioned from the rolled sheet (BBA--BBC) or the forged ingot (BAA) by wire electrical discharge machining. Microscopy and nanoindentation specimens were ground and polished on a Buehler AutoMet 250 with diamond suspensions down to 1~\textmu m, and EBSD specimens were then vibratory polished (Buehler VibroMet 2) for 12~h in 0.04~\textmu m colloidal silica. BBA and BBB specimens were mounted individually in graphite powder, eight per batch, whereas BBC specimens were bonded with Crystalbond to aluminium platens holding 16 or more specimens, which gave a uniform mounting height. Each specimen was laser-marked on its back face with its batch and sample number. EBSD was performed in a FERA SEM with an Oxford Symmetry detector at 20~kV and 18~nA with a 70\textdegree\ tilt, over about $1\times1$~mm$^2$ at a step of about 2~\textmu m, on sections normal to the rolling direction. Mean grain sizes were obtained from the EBSD maps. Vickers hardness was measured at 1~kgf with a 10~s dwell, with 10 indents per sample. The indent diagonals were measured manually after each test, and the hardness values were compiled into summary sheets with custom Python scripts.
+
+\subsection{Quasi-static tension}\label{sec:tension}
+Flat miniature specimens of a modified SS-3 geometry (gauge length about 8~mm, cross-section about $3\times1$~mm$^2$, loading axis parallel to the rolling direction) were tested at room temperature on an MTS 810 frame with an 11.12~kN load cell at a strain rate of \SI{5e-4}{\per\second}, with a clip-on extensometer. Up to three tests were run per alloy, depending on specimen availability, and at least two were run for each alloy. Yield strength is the 0.2\% offset stress. The ultimate tensile strength (UTS), the strain at UTS (Elong\_T) and the ratio UTS/YS are also reported, each as a mean with its standard deviation.
+
+
+\subsection{Nanoindentation and high-strain-rate indentation}
+Nanoindentation used a KLA iMicro with a Berkovich tip calibrated on fused silica. Strain-rate jump tests were run at constant $\dot{P}/P$, with at least 10 indents per alloy spaced 100~\textmu m apart. According to~\cite{brave}, hardness and reduced modulus were obtained by the Oliver--Pharr method~\cite{oliver1992}, with the contact area corrected for pile-up indent by indent through $\eta = h_c/h \approx (A_R/A_N)^{1/2}$, where $A_R$ and $A_N$ are the residual and nominal impression areas measured by optical profilometry~\cite{bolshakov1998}.
+
+High-strain-rate indentation used a custom impact indenter (hexapod stage, InForce 1000 actuator, interferometric displacement measurement)~\cite{hackett2023}. Dynamic hardness $H_\text{dyn}$ came from 20~mN impact indents at an effective $\dot{P}/P = 2\times10^{3}$~s$^{-1}$, and quasi-static hardness $H_\text{qs}$ from constant-$\dot{P}/P$ tests at 0.2~s$^{-1}$ on the same instrument. At least 10 indents of each type were made, each corrected for pile-up.
+
+\subsection{Split Hopkinson pressure bar}
+Dynamic compression tests were run with a Ni--30Mo pulse shaper at a nominal strain rate of \SI{1500}{\per\second}; about half of the alloys were also tested at \SI{3000}{\per\second}. At least two specimens were tested per composition~\cite{brave}. The workbook Notes record no SHPB data for BBA02 and BBC13. The SHPB curves are not part of the workbook; they enter it through the fitted exponent $M$.
+
+\subsection{Property definitions, replicates and uncertainties}\label{sec:defs}
+This section states each definition that affects how the values can be compared or weighted. Where a definition could not be recovered from the original records, this is said rather than assumed.
+\begin{itemize}
+  \item \emph{Replicates.} The workbook does not record the number of tests behind each mean. For tension, up to three and at least two tests were run per alloy (Section~\ref{sec:tension}). Eight records nevertheless have a yield strength without a standard deviation (BBA07, BBA11, BBA15, BBA18, BBB12, BBC08, BBC12 and BBC13).
+  \item \emph{Tension.} Yield strength is the 0.2\% offset stress, and the ultimate tensile strength is given in the column \texttt{UTS\_True}. Elong\_T is the strain at the ultimate tensile strength.
+  \item \emph{UTS/YS.} For all 53 records with both strengths, the tabulated ratio agrees with the ratio of the tabulated means, UTS\_True/YS, to within 0.006, consistent with a ratio of means rounded to two decimals. Its standard deviation does not follow first-order error propagation from the two strength standard deviations (median difference 2\%, maximum 14\%).
+  \item \emph{\Hratio.} The tabulated ratio equals the ratio of the mean dynamic and quasi-static hardness values for all 54 records. For 45 of the 53 records with all three standard deviations, its uncertainty equals the first-order propagation $\sigma_R = R\,[(\sigma_\text{dyn}/H_\text{dyn})^2 + (\sigma_\text{qs}/H_\text{qs})^2]^{1/2}$. For the other eight (BBC01, BBC02, BBC08 and BBC11--BBC15) it differs by 14--43\%.
+  \item \emph{Nanoindentation modulus.} The modulus column holds the reduced modulus $E_r$ from the Oliver--Pharr analysis~\cite{brave}, not Young's modulus.
+\end{itemize}
+
+\subsection{Model-derived quantities}\label{sec:derived}
+\paragraph{Cowper--Symonds calibration} The exponent $M$ was obtained by fitting the Cowper--Symonds relation~\cite{cowper1957}
+\begin{equation}
+\sigma_f = \sigma_f^{qs}\left[1 + \left(\frac{\dot{\varepsilon}_p}{D}\right)^{1/M}\right], \qquad D = 10^{6}~\text{s}^{-1},
+\end{equation}
+to one quasi-static tensile and one SHPB true stress--strain curve of each alloy that had both, by nonlinear least-squares minimization of the root-mean-square error over strain rates from $10^{-3}$ to $10^{4}$~s$^{-1}$, under isothermal conditions~\cite{brave}. $D$ was fixed for all alloys and only $M$ was fitted. The calibration cohort is the 36 BBA--BBC records with an $M$ value. BBA02 and BBC13 have tensile data but no SHPB data, and therefore no $M$ and no penetration depth; the BAA records have no $M$ value. 
+
+\paragraph{Finite-element penetration model} The depth of penetration is the maximum axial displacement of the projectile centroid into the target, taken when the projectile velocity approaches zero~\cite{brave}. A rigid sphere of 10~mm diameter strikes a cylindrical target (radius 34~mm, thickness 17~mm) at normal incidence at 500~m\,s$^{-1}$. For BBA--BBC the depths were computed in Abaqus/Explicit, version 2024~\cite{abaqus}, with the calibrated flow law of each alloy implemented through a Vectorized User Material (VUMAT) subroutine. The model is two-dimensional axisymmetric, with linear reduced-integration elements (CAX4R) of 0.8~mm (42 $\times$ 21 elements in the radial and axial directions) and default mesh-distortion control. The same elastic constants and density were used for every alloy: $E$ = 200~GPa, $\nu$ = 0.3 and $\rho$ = 7850~kg\,m$^{-3}$. The BAA records have penetration depths but no $M$ values \confirm{check}.
+
+\paragraph{Other calculated fields} The predicted yield strength comes from the Varvenne--Luque--Curtin model~\cite{varvenne2016}, the valence electron concentration is the atomic-fraction-weighted average of elemental values, and the stacking fault energy was predicted with a machine-learning model trained on data from density functional theory (DFT) calculations, developed by Khan \etal~\cite{khan2022}.
+
+\subsection{Quality control and validation}
+The workbook was checked without changing any value. Every Year-2 row has a distinct alloy name and IGSN, and the nominal compositions of every row sum to 100~at.\%. The nominal compositions of BAA01--BAA16 match those of BBA01--BBA16 exactly. Coverage was counted from non-empty cells only (\autoref{fig:coverage}, \autoref{tab:counts}), and the EDS values were compared with the targets element by element (\autoref{fig:eds}). Six EDS column headers end in a non-breaking space and some EDS cells in the workbook are stored as text; these were read as numbers for the figures but are left unchanged in the deposited file. The relations between ratios, means and standard deviations were checked as described in Section~\ref{sec:defs}. The Notes record that BBA01, BBA04, BBA09 and BBA16 were remade because of chemistry issues; the remade BBA04 and BBA09 did not give usable tension specimens, so these two records have no tensile values.
+
+\subsection{Reproducibility files}\label{sec:repro}
+The scripts \texttt{make\_fig1\_file\_structure.py}, \texttt{make\_dib\_figures.py}, and \texttt{make\_fig3\_alloy\_atlas.py} regenerate Figs.~\ref{fig:files}--\ref{fig:eds}; \texttt{figure\_source\_values.csv} lists every workbook value plotted. The figures are also supplied as vector PDF and 600~dpi TIFF files. The scripts and values are available in the C2\_DiB GitHub repository, \url{https://github.com/mrinalinimulukutla/C2_DiB} \confirm{add the release tag once the revision is finalised}.
+
+%% ====================================================================
+\section*{Limitations}
+
+The workbook holds alloy-level means and standard deviations; the raw measurement files will be deposited in the HTMDEC data portal under a DOI \confirm{DOI}. The workbook does not record how many tests lie behind each mean. Missing entries have several causes (sigma phase, failed processing, properties that were not tested) and should not be treated as zeros or as failures; a missing phase label is an unknown outcome, and the processing flags are reported as recorded. The forged (BAA) and cold-rolled (BBA) series share nominal compositions but differ in their full processing history (hot forging and recrystallization at \SI{925}{\celsius} versus cold rolling and recrystallization at \SI{950}{\celsius}), so differences between them reflect the whole route rather than one processing step, and grain size also varies between alloys within a batch. $M$ and the depth of penetration are model-derived, with separate assumptions. $M$ comes from a calibration with one fixed constant $D$ for every alloy, from one quasi-static and one dynamic data set per alloy. The penetration depth comes from a finite-element model that uses this calibrated law together with the same elastic constants and density for every alloy, a rigid projectile and no damage model. The related article argues that the elastic constants have little effect on penetration at 500~m\,s$^{-1}$, which is dominated by plastic dissipation~\cite{brave}, but this sensitivity was not quantified for the present data. The penetration depths therefore permit comparisons within this simulation setup; their relationship to experimental ballistic performance has not been established. Ingots with more than about 20~at.\% Mn are prone to evaporation losses. The alloys are not a random sample of the composition space: they were chosen by diversity sampling and by an optimizer that favoured high-performing and phase-boundary regions, so the distributions of properties and phase outcomes are biased toward those regions. The candidate pools and the surrogate-model predictions for untested candidates are not part of this dataset; the optimization code is available with the related article~\cite{brave}.
+
+
+\section*{Ethics Statement}
+The authors have read and follow the ethical requirements for publication in Data in Brief and confirm that the current work does not involve human subjects, animal experiments, or any data collected from social media platforms.
+
+\section*{CRediT Author Statement}
+\confirm{Confirm the author list and remaining affiliations for this article.}
+
+
+\textbf{Mrinalini Mulukutla:} Investigation, Formal analysis, Data curation, Visualization, Project administration, Writing -- original draft.
+\textbf{Brent Vela:} Formal analysis, Investigation, Methodology, Visualization, Writing -- original draft.
+\textbf{Danial Khatamsaz:} Methodology, Software.
+\textbf{Trevor Hastings:} Methodology, Software.
+\textbf{Wenle Xu:} Data curation, Investigation, Methodology.
+\textbf{Daniel Salas:} Data curation, Investigation, Methodology.
+\textbf{Joydeep Kundu:} Data curation, Methodology.
+\textbf{Vasanth C.\ Shunmugasamy:} Data curation, Methodology.
+\textbf{Daniel Lewis:} Data curation, Investigation, Methodology.
+\textbf{Jacob Hempel:} Investigation, Data Curation, Methodology.
+\textbf{Clinton Strosser:} Investigation.
+\textbf{Alexandra Salinas:} Investigation, Methodology, Software.
+\textbf{Nicolas Flores:} Investigation, Software.
+\textbf{Sina Hossein Zadeh:} Investigation, Software.
+\textbf{Ali Rachidi:} Investigation, Software.
+\textbf{David Elbert:} Investigation, Software.
+\textbf{Brady Butler:} Conceptualization, Investigation, Methodology, Supervision, Writing -- review \& editing.
+\textbf{James Paramore:} Supervision, Writing -- review \& editing.
+\textbf{Dimitris Lagoudas:} Conceptualization, Funding acquisition, Supervision, Writing -- review \& editing.
+\textbf{Justin Wilkerson:} Conceptualization, Funding acquisition, Supervision, Writing -- review \& editing.
+\textbf{George Pharr:} Conceptualization, Funding acquisition, Supervision, Writing -- review \& editing.
+\textbf{Douglas Allaire:} Conceptualization, Formal analysis, Funding acquisition, Software, Supervision, Writing -- review \& editing.
+\textbf{Vahid Attari:} Software, Investigation.
+\textbf{Ibrahim Karaman:} Conceptualization, Funding acquisition, Supervision, Writing -- review \& editing.
+\textbf{Ankit Srivastava:} Conceptualization, Funding acquisition, Project administration, Supervision, Writing -- review \& editing.
+\textbf{Raymundo Arr\'{o}yave:} Conceptualization, Formal analysis, Funding acquisition, Methodology, Supervision, Writing -- review \& editing.
+
+
+\section*{Acknowledgements}
+This research was sponsored by the Army Research Laboratory and was accomplished under Cooperative Agreement Number W911NF-22-2-0106. The views and conclusions contained in this document are those of the authors and should not be interpreted as representing the official policies, either expressed or implied, of the Army Research Laboratory or the US Government. The US Government is authorized to reproduce and distribute reprints for Government purposes notwithstanding any copyright notation herein. We thank Dr.\ Anup and his group at Texas A\&M University for access to their XRD instrument, the Texas A\&M Materials Characterization Facility for access to their EBSD-capable FIB-SEM, Dr.\ Ken Vecchio and his group at the University of California, San Diego for SHPB testing, and Texas A\&M High Performance Research Computing.
+
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work the authors used Claude Opus 5.5 (Anthropic) and ChatGPT Astra (OpenAI) to draft and edit the text and to check data coverage. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+%% ====================================================================
+\begin{thebibliography}{99}
+\small
+\bibitem{brave} M. Mulukutla, D. Khatamsaz, T. Hastings, W. Xu, D. Salas, J. Kundu, V.C. Shunmugasamy, D. Lewis, J. Hempel, C. Strosser, A.E. Salinas, B. Vela, N. Flores, S. Hossein Zadeh, A. Rachidi, D. Elbert, B. Butler, J. Paramore, D. Lagoudas, J.W. Wilkerson, G.M. Pharr, D. Allaire, V. Attari, I. Karaman, A. Srivastava, R. Arr\'{o}yave, A BRAVE Alloy Design Campaign (Bayesian Risk-aware Alloy discoVery and Exploration), SSRN preprint, available at \url{https://ssrn.com/abstract=7242879}, \url{https://doi.org/10.2139/ssrn.7242879}.
+\bibitem{hastings2025} T. Hastings, M. Mulukutla, D. Khatamsaz, \etal, Accelerated multi-objective alloy discovery through efficient Bayesian methods: application to the FCC high entropy alloy space, Acta Mater. 297 (2025) 121173, \url{https://doi.org/10.1016/j.actamat.2025.121173}.
+\bibitem{mulukutla2024} M. Mulukutla, A.N. Person, S. Voigt, \etal, Illustrating an effective workflow for accelerated materials discovery, Integr. Mater. Manuf. Innov. 13 (2024) 453--473, \url{https://doi.org/10.1007/s40192-024-00357-3}.
+\bibitem{thermocalc} J.-O. Andersson, T. Helander, L. H\"{o}glund, P. Shi, B. Sundman, Thermo-Calc \& DICTRA, computational tools for materials science, Calphad 26 (2002) 273--312, \url{https://doi.org/10.1016/S0364-5916(02)00037-8}.
+\bibitem{igsn} DataCite, IGSN IDs for physical samples, \url{https://support.datacite.org/docs/igsn-ids} (accessed \confirm{date}).
+\bibitem{maud} L. Lutterotti, MAUD: a Rietveld analysis program designed for the internet and experiment integration, Acta Crystallogr. A 56 (2000) s54.
+\bibitem{oliver1992} W.C. Oliver, G.M. Pharr, An improved technique for determining hardness and elastic modulus using load and displacement sensing indentation experiments, J. Mater. Res. 7 (1992) 1564--1583, \url{https://doi.org/10.1557/JMR.1992.1564}.
+\bibitem{bolshakov1998} A. Bolshakov, G.M. Pharr, Influences of pileup on the measurement of mechanical properties by load and depth sensing indentation techniques, J. Mater. Res. 13 (1998) 1049--1058, \url{https://doi.org/10.1557/JMR.1998.0146}.
+\bibitem{hackett2023} B.L. Hackett, P. Sudharshan Phani, C.C. Walker, W.C. Oliver, G.M. Pharr, Advances in the measurement of hardness at high strain rates by nanoindentation, J. Mater. Res. 38 (2023) 1163--1177, \url{https://doi.org/10.1557/s43578-023-00921-1}.
+\bibitem{cowper1957} G.R. Cowper, P.S. Symonds, Strain-hardening and strain-rate effects in the impact loading of cantilever beams, Technical Report No. 28, Division of Applied Mathematics, Brown University, Providence, RI, USA, 1957.
+\bibitem{abaqus} Dassault Syst\`{e}mes, Abaqus Analysis User's Guide, Version 2024, Dassault Syst\`{e}mes Simulia Corp., Johnston, RI, USA, 2024.
+\bibitem{khan2022} T.Z. Khan, T. Kirk, G. Vazquez, P. Singh, A.V. Smirnov, D.D. Johnson, K. Youssef, R. Arr\'{o}yave, Towards stacking fault energy engineering in FCC high entropy alloys, Acta Mater. 224 (2022) 117472, \url{https://doi.org/10.1016/j.actamat.2021.117472}.
+\bibitem{varvenne2016} C. Varvenne, A. Luque, W.A. Curtin, Theory of strengthening in fcc high entropy alloys, Acta Mater. 118 (2016) 164--176, \url{https://doi.org/10.1016/j.actamat.2016.07.040}.
+\end{thebibliography}
+
+\end{document}

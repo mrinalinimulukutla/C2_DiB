@@ -46,15 +46,15 @@ Avg HDYN/HQS,Dynamic-to-quasi-static hardness ratio (ratio of the two means),-,m
 "Std, Hdyn/Hqs",Uncertainty of the hardness ratio,-,measured,Equals first-order propagation of the two SDs for 45 of 53 records
 Depth of Penetration (mm) FE_Sim,"Simulated depth of penetration of a rigid 10 mm sphere at 500 m/s (Abaqus/Explicit, VUMAT)",mm,model-derived,BAA values have no corresponding M
 Rate Sensitivity Exponent (M),Cowper-Symonds exponent M fitted to quasi-static tensile and SHPB curves with D = 1e6 1/s,-,model-derived,"Blank for BAA and for BBA02, BBC13 (no SHPB data)"
-Processing,Processing route: Forged (BAA) or Cold Rolled (BBA-BBC),-,processing,
+Processing,Processing route: Forged (BAA; hot forged and recrystallized) or Cold Rolled (BBA-BBC; cold rolled and recrystallized),-,processing,
 Cold Work (%Reduction),Cold-rolling thickness reduction,%,processing,Blank for BAA
-Recrystallization Temp(℃),Recrystallization temperature,degC,processing,BAA was not recrystallized; meaning of the BAA values to be confirmed
+Recrystallization Temp(℃),Recrystallization temperature,degC,processing,925 degC for BAA (hot forged); 950 degC for BBA-BBC (cold rolled)
 Holding time (h),Recrystallization holding time,h,processing,
 XRD Phase,Phase label from XRD: FCC or FCC+σ,-,measured,Blank = not recorded (brittle alloys that could not be cold rolled and were not analysed); not evidence of a non-FCC phase
 Tension Test Designation,Not used for Campaign 2,-,unused,Empty for all records
 Grain Size(µm),Mean grain size from EBSD,µm,measured,
 "SD, Grain Size(µm)",Standard deviation of grain size,µm,measured,
-Cold Roll Success,Processing flag as recorded (1 or 0; blank for BAA),-,processing flag,
-Recrystallization Success,Processing flag as recorded (1 or 0; blank for BAA),-,processing flag,Header ends in a trailing space in the original file
+Cold Roll Success,Processing flag as recorded (1 or 0; blank for BAA - no BAA alloy failed hot forging or recrystallization),-,processing flag,
+Recrystallization Success,Processing flag as recorded (1 or 0; blank for BAA - no BAA alloy failed hot forging or recrystallization),-,processing flag,Header ends in a trailing space in the original file
 Both,Sum of the two processing flags,-,processing flag,
 Notes,"Free-text remarks (remade ingots, failure mode, missing SHPB data)",-,text,

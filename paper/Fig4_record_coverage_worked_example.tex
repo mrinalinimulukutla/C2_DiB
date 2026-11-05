@@ -1,0 +1,31 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=7.6in,paperheight=2.75in,margin=0.10in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{DejaVuSans}
+\renewcommand*\familydefault{\sfdefault}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{8pt}
+\setlength{\fboxrule}{0.7pt}
+\definecolor{boxrule}{HTML}{D9D8D4}
+\definecolor{boxfill}{HTML}{F7F6F3}
+\begin{document}
+\centering
+\noindent\makebox[\linewidth][l]{\bfseries\small Worked example: how to read one coverage row}\par
+\vspace{1pt}
+\includegraphics[width=\linewidth]{../figures/Fig4_record_coverage_worked_example_graphic.pdf}
+
+\vspace{2pt}
+\noindent\fcolorbox{boxrule}{boxfill}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+  \small\emergencystretch=1em\hyphenpenalty=10000\exhyphenpenalty=10000
+  BBA02 was cold rolled and recrystallized successfully; XRD identified the alloy as FCC.
+  EDS composition, grain size, Vickers hardness (HV), tensile properties, and high-strain-rate
+  (HSR) hardness are recorded, whereas nanoindentation \textit{H}, \textit{E}, and SRS are blank.
+  The note code K means that no Kolsky-bar/SHPB data were available, so \textit{M} and simulated
+  DoP are also blank.
+  \end{minipage}%
+}
+\end{document}
