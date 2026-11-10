@@ -1,2 +1,5 @@
 # Local credentials; never include in releases.
 .secrets/
+
+# Python bytecode
+__pycache__/
