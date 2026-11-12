@@ -139,7 +139,7 @@ The curated dataset (Materials Data Facility, DOI \confirm{MDF DOI}) contains th
   \item \texttt{HTMDEC\_Campaign2\_records.xlsx} and \texttt{.csv}: the 67 Year-2 rows of the project workbook, with all 59 columns and every value unchanged. Each row is one alloy record.
   \item \texttt{HTMDEC\_Y2\_db.xlsx}: the original project workbook (147 rows), preserved unchanged for provenance.
   \item \texttt{README.md} and \texttt{data\_dictionary.csv}: file descriptions and the column definitions of \autoref{tab:columns}.
-  \item \path{make_fig1_file_structure.py}, \path{make_dib_figures.py}, \path{make_fig3_alloy_atlas.py}, \path{make_fig4_worked_example.py} and \path{figure_source_values.csv}: the scripts that regenerate Figs.~\ref{fig:files}--\ref{fig:eds} and the source values plotted, in the C2\_DiB GitHub repository (Section~\ref{sec:repro}).
+  \item \path{make_fig1_file_structure.py}, \path{make_dib_figures.py}, \path{make_fig3_alloy_atlas.py}, \path{make_fig4_worked_example.py}, \path{make_fig7_raw_data_example.py} and \path{figure_source_values.csv}: the scripts that regenerate Figs.~\ref{fig:files}--\ref{fig:rawexample} and the source values plotted, in the C2\_DiB GitHub repository (Section~\ref{sec:repro}).
   \item Raw measurement files, deposited separately in the HTMDEC data portal (DOI \confirm{portal DOI}) and organized and named as described below (\autoref{fig:files}) \confirm{list the file types deposited}.
 \end{itemize}
 
@@ -244,6 +244,15 @@ Notes & Free-text remarks (remade samples, failure mode, missing SHPB data) & --
   \label{fig:eds}
 \end{figure}
 
+\paragraph{Raw data} \autoref{fig:rawexample} traces one record, BBB04, from its identifier to the raw files behind its workbook values: the sample traceability chain, an XRD pattern, a backscatter SEM image, an EBSD orientation map and the grain-size distribution derived from it, the tensile load--displacement curves, SHPB stress--strain curves, quasi-static and impact indentation load--depth curves, and the finite-element penetration history. The grain size, $H_\text{dyn}/H_\text{qs}$ and depth of penetration computed from these files reproduce the workbook values. The other records follow the same file organization (\autoref{fig:files}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/Fig7_raw_data_BBB04.pdf}
+  \caption{Representative raw data linked to one alloy record: BBB04 (IGSN TMAMAK00116; Campaign~2, iteration~1). (a) Sample traceability: alloy, ingot (VAM batch 2404; homogenized, cold rolled 60\% and recrystallized at \SI{950}{\celsius} for 0.5~h) and sub-samples, each with its own identifier linked to the alloy IGSN. (b) Integrated XRD pattern (Cu K$\alpha$) with the FCC reflections indexed. (c) Backscattered-electron SEM image (15~kV, 500$\times$). (d) EBSD inverse pole figure map (IPF-Z, 2~\textmu m step). (e) Grain-size distribution from the EBSD grain list (829 grains). (f) Load--displacement curves of the two complete tensile tests; TEN-c was reloaded after an interruption. (g) True stress--strain curves from four SHPB tests at about 1200 and 2700~s$^{-1}$. (h) Load--depth curves of four quasi-static and four impact indents, with an optical image of a residual indent. (i) Projectile displacement in the finite-element penetration model. Panel colors mark the measurement category. Grey tags give the corresponding workbook values.}
+  \label{fig:rawexample}
+\end{figure}
+
 
 %% ====================================================================
 \section{Experimental Design, Materials and Methods}
@@ -299,7 +308,7 @@ to one quasi-static tensile and one SHPB true stress--strain curve of each alloy
 The workbook was checked without changing any value. Every Year-2 row has a distinct alloy name and IGSN, and the nominal compositions of every row sum to 100~at.\%. The nominal compositions of BAA01--BAA16 match those of BBA01--BBA16 exactly. Coverage was counted from non-empty cells only (\autoref{fig:coverage}; counts in \autoref{fig:scope} and its caption), and the EDS values were compared with the targets element by element (\autoref{fig:eds}). Six EDS column headers end in a non-breaking space and some EDS cells in the workbook are stored as text; these were read as numbers for the figures but are left unchanged in the deposited file. The relations between ratios, means and standard deviations were checked as described in Section~\ref{sec:defs}. The Notes record that BBA01, BBA04, BBA09 and BBA16 were remade because of chemistry issues; the remade BBA04 and BBA09 did not give usable tension specimens, so these two records have no tensile values.
 
 \subsection{Reproducibility files}\label{sec:repro}
-The scripts \texttt{make\_fig1\_file\_structure.py}, \texttt{make\_dib\_figures.py}, \texttt{make\_fig3\_alloy\_atlas.py} and \texttt{make\_fig4\_worked\_example.py} regenerate Figs.~\ref{fig:files}--\ref{fig:eds}; \texttt{figure\_source\_values.csv} lists every workbook value plotted. The figures are supplied as vector PDF files, and the scripts also export 600~dpi PNG and TIFF versions. The scripts and values are available in the C2\_DiB GitHub repository, \url{https://github.com/mrinalinimulukutla/C2_DiB} \confirm{add the release tag once the revision is finalised}.
+The scripts \texttt{make\_fig1\_file\_structure.py}, \texttt{make\_dib\_figures.py}, \texttt{make\_fig3\_alloy\_atlas.py}, \texttt{make\_fig4\_worked\_example.py} and \texttt{make\_fig7\_raw\_data\_example.py} regenerate Figs.~\ref{fig:files}--\ref{fig:rawexample} (Fig.~\ref{fig:rawexample} from the raw files of BBB04 in the data portal), and \texttt{figure\_source\_values.csv} lists every workbook value plotted. The figures are supplied as vector PDF files, and the scripts also export 600~dpi PNG and TIFF versions. The scripts and values are available in the C2\_DiB GitHub repository, \url{https://github.com/mrinalinimulukutla/C2_DiB} \confirm{add the release tag once the revision is finalised}.
 
 %% ====================================================================
 \section*{Limitations}
