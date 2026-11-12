@@ -201,7 +201,7 @@ Year, Iteration, Alloy Name & Campaign (2), design batch (BAA, BBA, BBB, BBC) an
 IGSN & International Generic Sample Number of the alloy (TMAMAK00081--TMAMAK00144, TMAMAK00195--TMAMAK00197) & -- \\
 Al, Co, Cr, Cu, Fe, Mn, Ni, V & Target (nominal) composition & at.\% \\
 VarvYS pred(MPa) at 298K & Yield strength predicted by the Curtin--Varvenne model at 298~K (calculated) & MPa \\
-SFE\_calc & Stacking fault energy predicted with a machine-learning model (Section~\ref{sec:derived}) & \confirm{mJ\,m$^{-2}$} \\
+SFE\_calc & Stacking fault energy predicted with a machine-learning model (Section~\ref{sec:derived}) & mJ\,m$^{-2}$ \\
 VEC Avg & Average valence electron concentration (calculated) & -- \\
 EDS Measured Atomic \% $\langle$element$\rangle$ (8 columns) & Measured composition, mean of 15 EDS points & at.\% \\
 Hardness, HV; SD, HV & Vickers hardness (1~kgf) and standard deviation of 10 indents & HV1 \\
@@ -300,7 +300,7 @@ This section states each definition that affects how the values can be compared 
 \end{equation}
 to one quasi-static tensile and one SHPB true stress--strain curve of each alloy that had both, by nonlinear least-squares minimization of the root-mean-square error over strain rates from $10^{-3}$ to $10^{4}$~s$^{-1}$, under isothermal conditions~\cite{brave}. $D$ was fixed for all alloys and only $M$ was fitted. The calibration cohort is the 52 records with an $M$ value, including all 16 BAA records, which were calibrated by the same method from a true strain of about 0.05. BBA02 and BBC13 have tensile data but no SHPB data, and therefore no $M$ and no penetration depth. 
 
-\paragraph{Finite-element penetration model} The depth of penetration is the maximum axial displacement of the projectile centroid into the target, taken when the projectile velocity approaches zero~\cite{brave}. A rigid sphere of 10~mm diameter strikes a cylindrical target (radius 34~mm, thickness 17~mm) at normal incidence at 500~m\,s$^{-1}$. For all batches the depths were computed in Abaqus/Explicit, version 2024~\cite{abaqus}, with the calibrated flow law of each alloy implemented through a Vectorized User Material (VUMAT) subroutine. The model is two-dimensional axisymmetric, with linear reduced-integration elements (CAX4R) of 0.8~mm (42 $\times$ 21 elements in the radial and axial directions) and default mesh-distortion control. The same elastic constants and density were used for every alloy: $E$ = 200~GPa, $\nu$ = 0.3 and $\rho$ = 7850~kg\,m$^{-3}$. \confirm{Kacper and Alex to confirm that the BAA simulations used the same setup.}
+\paragraph{Finite-element penetration model} The depth of penetration is the maximum axial displacement of the projectile centroid into the target, taken when the projectile velocity approaches zero~\cite{brave}. A rigid sphere of 10~mm diameter strikes a cylindrical target (radius 34~mm, thickness 17~mm) at normal incidence at 500~m\,s$^{-1}$. For all batches the depths were computed in Abaqus/Explicit, version 2024~\cite{abaqus}, with the calibrated flow law of each alloy implemented through a Vectorized User Material (VUMAT) subroutine. The model is two-dimensional axisymmetric, with linear reduced-integration elements (CAX4R) of 0.8~mm (42 $\times$ 21 elements in the radial and axial directions) and default mesh-distortion control. The same elastic constants and density were used for every alloy: $E$ = 200~GPa, $\nu$ = 0.3 and $\rho$ = 7850~kg\,m$^{-3}$. 
 
 \paragraph{Other calculated fields} The predicted yield strength comes from the Curtin--Varvenne model~\cite{varvenne2016}, the valence electron concentration is the atomic-fraction-weighted average of elemental values, and the stacking fault energy was predicted with a machine-learning model trained on data from density functional theory (DFT) calculations, developed by Khan \etal~\cite{khan2022}.
 
@@ -320,7 +320,7 @@ The workbook holds alloy-level means and standard deviations; the raw measuremen
 The authors have read and follow the ethical requirements for publication in Data in Brief and confirm that the current work does not involve human subjects, animal experiments, or any data collected from social media platforms.
 
 \section*{CRediT Author Statement}
-\confirm{Confirm the author list and remaining affiliations for this article.}
+\confirm{Confirm the author list and remaining affiliations for this article, add kacper}
 
 
 \textbf{Mrinalini Mulukutla:} Investigation, Formal analysis, Data curation, Visualization, Project administration, Writing -- original draft.
