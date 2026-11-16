@@ -3,3 +3,11 @@
 
 # Python bytecode
 __pycache__/
+
+# Local LaTeX intermediates and legacy build output
+paper/build/
+paper/rendered/*.aux
+paper/rendered/*.log
+paper/rendered/*.out
+paper/rendered/*.xdv
+paper/rendered/*.synctex.gz

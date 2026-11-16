@@ -50,6 +50,10 @@ scripts/
 figures/
   Fig1–Fig7 (.pdf vector); scripts also export 600 dpi PNG and TIFF files
   figure_source_values.csv        workbook values used in Figs. 2–6
+paper/
+  data_in_brief.tex               current Data in Brief manuscript source
+  rendered/data_in_brief.pdf      current rendered manuscript
+  prototypes/                     alternative-layout previews for review
 ```
 
 Raw measurement files (tensile, SHPB, XRD, EBSD, EDS) are deposited in the HTMDEC data portal: <!-- add portal DOI -->.
