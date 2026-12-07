@@ -46,7 +46,7 @@ scripts/
   make_fig1_file_structure.py     draws Fig. 1 (file organization schematic)
   make_dib_figures.py             regenerates Figs. 2 and 4–6
   make_fig3_alloy_atlas.py        regenerates Fig. 3 (alloy atlas)
-  make_fig7_raw_data_example.py   draws Fig. 7 (raw data for BBB04) from its raw files in the data portal
+  make_fig7_raw_data_example.py   draws Fig. 7 (raw data for BBB04) from its raw files in the MDF record
 figures/
   Fig1–Fig7 (.pdf vector); scripts also export 600 dpi PNG and TIFF files
   figure_source_values.csv        workbook values used in Figs. 2–6
@@ -56,7 +56,7 @@ paper/
   prototypes/                     alternative-layout previews for review
 ```
 
-Raw measurement files (tensile, SHPB, XRD, EBSD, EDS) are deposited in the HTMDEC data portal: <!-- add portal DOI -->.
+Raw measurement files (XRD, SEM/EDS, EBSD, tension, hardness, indentation, SHPB, simulation) are deposited with the curated dataset in the Materials Data Facility: <!-- add MDF DOI -->.
 
 ## Reading the data
 
