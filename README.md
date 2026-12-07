@@ -51,7 +51,8 @@ figures/
   Fig1–Fig7 (.pdf vector); scripts also export 600 dpi PNG and TIFF files
   figure_source_values.csv        workbook values used in Figs. 2–6
 paper/
-  data_in_brief.tex               current Data in Brief manuscript source
+  data_in_brief.tex               shared manuscript text; one-column entry point
+  data_in_brief_rsc_twocolumn_prototype.tex  two-column entry point (same text)
   rendered/data_in_brief.pdf      current rendered manuscript
   prototypes/                     alternative-layout previews for review
 ```
