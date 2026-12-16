@@ -194,3 +194,12 @@ references:
     start: 121173
     year: 2025
     doi: 10.1016/j.actamat.2025.121173
+  - type: dataset
+    title: "HTMDEC Campaign 2 dataset: composition, phase, processing, and quasi-static and dynamic mechanical properties of FCC Al-V-Cr-Mn-Fe-Co-Ni-Cu high-entropy alloys"
+    authors:
+      - family-names: "Mulukutla"
+        given-names: "Mrinalini"
+      - name: "et al."
+    publisher:
+      name: "Materials Data Facility"
+    doi: 10.18126/wzkf-mw83

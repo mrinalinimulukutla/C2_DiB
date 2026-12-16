@@ -57,7 +57,7 @@ paper/
   prototypes/                     alternative-layout previews for review
 ```
 
-Raw measurement files (XRD, SEM/EDS, EBSD, tension, hardness, indentation, SHPB, simulation) are deposited with the curated dataset in the Materials Data Facility: <!-- add MDF DOI -->.
+Raw measurement files (XRD, SEM/EDS, EBSD, tension, hardness, indentation, SHPB, simulation) are deposited with the curated dataset in the Materials Data Facility: https://doi.org/10.18126/wzkf-mw83.
 
 ## Reading the data
 
