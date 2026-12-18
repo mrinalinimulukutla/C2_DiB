@@ -1,8 +1,10 @@
 # HTMDEC Campaign 2 dataset: Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys
 
-This repository holds the data, data dictionary and figure script for the Data in Brief article:
+This repository holds the data, data dictionary and figure scripts for the Data in Brief article:
 
-> M. Mulukutla, D. Khatamsaz, T. Hastings, *et al.*, **Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys from a Bayesian design campaign**, *Data in Brief* (in preparation).
+> M. Mulukutla, B. Vela, A. Rachidi, *et al.*, **Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al–V–Cr–Mn–Fe–Co–Ni–Cu high-entropy alloys from a Bayesian alloy design campaign**, *Data in Brief* (submitted).
+
+The raw measurement files and the curated dataset are in the Materials Data Facility: https://doi.org/10.18126/wzkf-mw83.
 
 The data accompany the BRAVE alloy design study:
 

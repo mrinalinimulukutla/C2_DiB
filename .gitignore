@@ -11,3 +11,6 @@ paper/rendered/*.log
 paper/rendered/*.out
 paper/rendered/*.xdv
 paper/rendered/*.synctex.gz
+
+# macOS Finder metadata
+.DS_Store

@@ -12,7 +12,7 @@ Mn,Target (nominal) Mn content,at.%,nominal,
 Ni,Target (nominal) Ni content,at.%,nominal,
 V,Target (nominal) V content,at.%,nominal,
 VarvYS pred(MPa) at 298K,Yield strength predicted by the Varvenne-Luque-Curtin model at 298 K,MPa,calculated,
-SFE_calc,"Stacking fault energy predicted with a machine-learning model trained on DFT data (Khan et al., Acta Mater. 224 (2022) 117472)",mJ/m^2 (to be confirmed),calculated,
+SFE_calc,"Stacking fault energy predicted with a machine-learning model trained on DFT data (Khan et al., Acta Mater. 224 (2022) 117472)",mJ/m^2,calculated,
 VEC Avg,Average valence electron concentration (atomic-fraction-weighted),-,calculated,
 EDS Measured Atomic % Al,"Measured Al content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text
 EDS Measured Atomic % Co,"Measured Co content, mean of 15 EDS points",at.%,measured,Six of these headers end in a non-breaking space in the original file; some cells are stored as text

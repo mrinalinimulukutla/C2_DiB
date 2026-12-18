@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use these data, please cite the Data in Brief article (preferred-citation) and this repository."
 type: dataset
-title: "Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al-V-Cr-Mn-Fe-Co-Ni-Cu high-entropy alloys from a Bayesian design campaign"
+title: "Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al-V-Cr-Mn-Fe-Co-Ni-Cu high-entropy alloys from a Bayesian alloy design campaign"
 version: 1.0.0
-date-released: 2026-10-27   # update on release
+date-released: 2026-12-18
 license: CC-BY-4.0
-repository-code: "https://github.com/<user>/<repository>"   # replace with the repository URL
-# doi: 10.5281/zenodo.XXXXXXX   # add the Zenodo DOI after the first release
+repository-code: "https://github.com/mrinalinimulukutla/C2_DiB"
+# doi: 10.5281/zenodo.XXXXXXX   # add the Zenodo DOI after the v1.0 release
 keywords:
   - high-entropy alloys
   - Bayesian optimization
@@ -19,6 +19,8 @@ authors:
     given-names: "Mrinalini"
   - family-names: "Vela"
     given-names: "Brent"
+  - family-names: "Rachidi"
+    given-names: "Ali"
   - family-names: "Khatamsaz"
     given-names: "Danial"
   - family-names: "Hastings"
@@ -43,8 +45,6 @@ authors:
     given-names: "Nicolas"
   - family-names: "Hossein Zadeh"
     given-names: "Sina"
-  - family-names: "Rachidi"
-    given-names: "Ali"
   - family-names: "Elbert"
     given-names: "David"
   - family-names: "Butler"
@@ -69,14 +69,17 @@ authors:
     given-names: "Raymundo"
 preferred-citation:
   type: article
-  title: "Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al-V-Cr-Mn-Fe-Co-Ni-Cu high-entropy alloys from a Bayesian design campaign"
+  title: "Dataset of composition, phase, processing, and quasi-static and dynamic mechanical properties for FCC Al-V-Cr-Mn-Fe-Co-Ni-Cu high-entropy alloys from a Bayesian alloy design campaign"
   journal: "Data in Brief"
-  year: 2026   # update on publication; add volume, article number and DOI
+  year: 2026
+  notes: "submitted"   # add volume, article number and DOI on publication
   authors:
     - family-names: "Mulukutla"
       given-names: "Mrinalini"
     - family-names: "Vela"
       given-names: "Brent"
+    - family-names: "Rachidi"
+      given-names: "Ali"
     - family-names: "Khatamsaz"
       given-names: "Danial"
     - family-names: "Hastings"
@@ -101,8 +104,6 @@ preferred-citation:
       given-names: "Nicolas"
     - family-names: "Hossein Zadeh"
       given-names: "Sina"
-    - family-names: "Rachidi"
-      given-names: "Ali"
     - family-names: "Elbert"
       given-names: "David"
     - family-names: "Butler"
@@ -194,7 +195,7 @@ references:
     start: 121173
     year: 2025
     doi: 10.1016/j.actamat.2025.121173
-  - type: dataset
+  - type: data
     title: "HTMDEC Campaign 2 dataset: composition, phase, processing, and quasi-static and dynamic mechanical properties of FCC Al-V-Cr-Mn-Fe-Co-Ni-Cu high-entropy alloys"
     authors:
       - family-names: "Mulukutla"
