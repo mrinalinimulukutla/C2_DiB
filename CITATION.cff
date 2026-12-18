@@ -6,7 +6,7 @@ version: 1.0.0
 date-released: 2026-12-18
 license: CC-BY-4.0
 repository-code: "https://github.com/mrinalinimulukutla/C2_DiB"
-# doi: 10.5281/zenodo.XXXXXXX   # add the Zenodo DOI after the v1.0 release
+doi: 10.5281/zenodo.25395804
 keywords:
   - high-entropy alloys
   - Bayesian optimization

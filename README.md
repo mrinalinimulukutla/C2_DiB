@@ -10,8 +10,7 @@ The data accompany the BRAVE alloy design study:
 
 > M. Mulukutla *et al.*, A BRAVE Alloy Design Campaign (Bayesian Risk-aware Alloy discoVery and Exploration), SSRN preprint, https://doi.org/10.2139/ssrn.7242879
 
-<!-- Add the Zenodo DOI badge here after the first release, e.g.
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395804.svg)](https://doi.org/10.5281/zenodo.25395804)
 
 ## What the dataset contains
 
